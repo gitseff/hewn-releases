@@ -25,13 +25,27 @@
   features use your own Claude account. There are no Hewn servers in between.</p>
 
   <div class="buttons">
-    <a class="btn" href="https://github.com/gitseff/hewn-releases/releases">Download for Mac</a>
-    <a class="btn" href="https://github.com/gitseff/hewn-releases/releases">Download for Windows</a>
+    <a class="btn" id="dl-mac" href="https://github.com/gitseff/hewn-releases/releases/download/v0.9.0-beta.3/Hewn-0.9.0-beta.3-arm64.dmg">Download for Mac</a>
+    <a class="btn" id="dl-win" href="https://github.com/gitseff/hewn-releases/releases/download/v0.9.0-beta.3/Hewn-Setup-0.9.0-beta.3.exe">Download for Windows</a>
   </div>
-  <p class="muted">Both buttons open the releases page; the newest beta is at the top. On a Mac, download the
-  <code>.dmg</code> file (Apple Silicon, M1 or newer). On Windows, download <code>Hewn-Setup-….exe</code>
-  (Windows 10 or 11, 64-bit). The beta isn't signed yet, so the first start needs one extra click:
-  <a href="support.html#install">see how</a>.</p>
+  <p class="muted"><span id="dl-version">Newest beta: 0.9.0-beta.3.</span> Mac: Apple Silicon (M1 or newer), macOS 13.5
+  or newer; it opens with a double-click and updates itself. Windows: 10 or 11, 64-bit; the installer may show a
+  SmartScreen warning: click More info, then Run anyway (<a href="support.html#install">see how</a>). All versions are on the
+  <a href="https://github.com/gitseff/hewn-releases/releases">releases page</a>.</p>
+  <script>
+  // Point the buttons at the newest release (betas included). If GitHub can't be reached, the links above still work.
+  fetch('https://api.github.com/repos/gitseff/hewn-releases/releases?per_page=10')
+    .then(r => r.ok ? r.json() : [])
+    .then(list => {
+      const rel = list.find(r => !r.draft && r.assets.some(a => a.name.endsWith('.dmg')) && r.assets.some(a => a.name.endsWith('.exe')))
+      if (!rel) return
+      const url = ext => rel.assets.find(a => a.name.endsWith(ext)).browser_download_url
+      document.getElementById('dl-mac').href = url('.dmg')
+      document.getElementById('dl-win').href = url('.exe')
+      document.getElementById('dl-version').textContent = 'Newest beta: ' + rel.tag_name.replace(/^v/, '') + '.'
+    })
+    .catch(() => {})
+  </script>
 
   <h2>What's in it</h2>
   <div class="cards">
