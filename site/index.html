@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>Hewn: edit videos and photos with Claude beside you</title>
+<meta name="description" content="Hewn is a free video and photo editor for Mac and Windows. Ask Claude for an edit and watch it happen on your timeline. Private: it runs on your computer, with your own Claude.">
+<link rel="canonical" href="https://tryhewn.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryhewn.app/">
+<meta property="og:site_name" content="Hewn">
+<meta property="og:title" content="Hewn: edit videos and photos with Claude beside you">
+<meta property="og:description" content="A free video and photo editor for Mac and Windows. Ask Claude for an edit and watch it happen on your timeline.">
+<meta property="og:image" content="https://tryhewn.app/assets/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/media/hero.webp" fetchpriority="high">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="grid-glow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media" aria-hidden="true">
+    <div class="drift">
+      <img src="assets/media/hero.webp" alt="" width="1600" height="900" fetchpriority="high">
+      <video muted loop playsinline preload="none" poster="assets/media/hero.webp" data-autoplay>
+        <source src="assets/media/hero.webm" type="video/webm">
+        <source src="assets/media/hero.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+<!--#include nav page="home"-->
+  <div class="wrap">
+    <div class="hero-copy rise" id="download">
+      <h1 id="hero-title"><span>Edit videos with</span> <span>Claude beside you.</span></h1>
+      <p class="lead">A video and photo editor for Mac and Windows. Ask Claude for an edit and watch it happen on your timeline.</p>
+      <div class="buttons">
+        <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/gitseff/hewn-releases/releases/download/v0.9.0-beta.3/Hewn-0.9.0-beta.3-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download for Mac</a>
+        <a class="btn btn-glass btn-lg" data-dl="win" href="https://github.com/gitseff/hewn-releases/releases/download/v0.9.0-beta.3/Hewn-Setup-0.9.0-beta.3.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download for Windows</a>
+      </div>
+      <p class="fine"><span data-dl-version>Free beta 0.9.0-beta.3.</span> Mac with Apple Silicon, macOS 13.5 or newer. Windows 10 or 11.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-app rise rise-2">
+      <div class="frame zoom" style="--z:1.9;--x:0;--ar:0.91">
+        <img src="assets/media/app-review-2000.webp"
+          srcset="assets/media/app-review-1200.webp 1200w, assets/media/app-review-2000.webp 2000w, assets/media/app-review-2800.webp 2800w"
+          sizes="(min-width: 1120px) 1056px, calc(100vw - 40px)" width="2000" height="1156"
+          alt="Hewn's video editor with a Grand Canyon project. Claude has added a title, music, a chapter card and a dissolve, and the edit waits for review with Before, After, Reject and Accept.">
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="main">
+  <section class="story" id="watch" aria-labelledby="watch-title">
+    <div class="story-pin">
+      <div class="wrap">
+        <div class="story-head">
+          <span class="kicker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 4.6 2.9 7.4 8 8-5.1.6-7.6 3.4-8 8-.4-4.6-2.9-7.4-8-8 5.1-.6 7.6-3.4 8-8Z"/></svg>Watch live</span>
+          <h2 class="h2" id="watch-title" style="margin-top:10px">Watch Claude edit.</h2>
+          <ol class="steps">
+            <li><button class="step" type="button" aria-pressed="true" data-step="0"><b>1</b>Ask</button></li>
+            <li><button class="step" type="button" aria-pressed="false" data-step="1"><b>2</b>Watch</button></li>
+            <li><button class="step" type="button" aria-pressed="false" data-step="2"><b>3</b>Keep</button></li>
+          </ol>
+          <div class="story-say"><p data-say>Say what you want, in your own words.</p></div>
+        </div>
+        <div class="story-stage">
+          <div class="frame">
+            <video muted playsinline preload="metadata" poster="assets/media/watch-live-poster.webp" width="1920" height="1108" data-story
+              aria-label="A recording of Hewn: a request is typed to Claude, then Claude's cursor adds a title, music, a chapter card and a dissolve on the timeline, and the edit opens for review.">
+              <source src="assets/media/watch-live-1920.webm" type="video/webm" media="(min-width: 1100px)">
+              <source src="assets/media/watch-live-1920.mp4" type="video/mp4" media="(min-width: 1100px)">
+              <source src="assets/media/watch-live-1280.webm" type="video/webm">
+              <source src="assets/media/watch-live-1280.mp4" type="video/mp4">
+            </video>
+            <span class="live-dot" aria-hidden="true">Claude</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="features">
+    <section class="feature" aria-labelledby="f-editor">
+      <div class="wrap">
+        <div class="copy reveal">
+          <h2 class="h2" id="f-editor">A real editor.</h2>
+          <p class="line">A full multi-track timeline, made for fast cutting.</p>
+          <ul>
+            <li>Cuts, transitions, keyframes and speed</li>
+            <li>Captions with each word lit as it's spoken</li>
+            <li>Edit by transcript: delete words, cut the ums</li>
+            <li>Export without a watermark</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <div class="bg" aria-hidden="true"><img src="assets/media/stage-sunset.webp" alt="" loading="lazy" width="1600" height="900"></div>
+          <div class="frame reveal zoom" style="--z:2.2;--x:0.17;--ar:0.8">
+            <img src="assets/media/editor-captions-1500.webp" loading="lazy"
+              srcset="assets/media/editor-captions-900.webp 900w, assets/media/editor-captions-1500.webp 1500w, assets/media/editor-captions-2400.webp 2400w"
+              sizes="(min-width: 1000px) 640px, calc(100vw - 72px)" width="1500" height="850"
+              alt="Hewn's editor: text presets, a sunset in the player with the caption 'We made it to Cape Royal' and its current word in yellow, and the timeline with captions, a title, a chapter card, four clips and music.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature flip" aria-labelledby="f-studio">
+      <div class="wrap">
+        <div class="copy reveal">
+          <h2 class="h2" id="f-studio">Studio.</h2>
+          <p class="line">Real tools for Claude: motion graphics, sound and transcription. It sets itself up once, in the background.</p>
+          <ul>
+            <li>Titles, chapter cards, trackers and more</li>
+            <li>Move, scale and fade a graphic like any clip</li>
+            <li>The player shows it live, the export matches</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <div class="bg" aria-hidden="true"><img src="assets/media/stage-river.webp" alt="" loading="lazy" width="1600" height="900"></div>
+          <div class="frame reveal zoom" style="--z:1.5;--x:0;--ar:1.63">
+            <img src="assets/media/studio-graphics-1500.webp" loading="lazy"
+              srcset="assets/media/studio-graphics-900.webp 900w, assets/media/studio-graphics-1500.webp 1500w, assets/media/studio-graphics-2256.webp 2256w"
+              sizes="(min-width: 1000px) 640px, calc(100vw - 72px)" width="1500" height="612"
+              alt="Hewn's Graphics panel with title and chapter templates, and the player showing a 'Chapter 02, The river' card over river rapids.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" aria-labelledby="f-photo">
+      <div class="wrap">
+        <div class="copy reveal">
+          <h2 class="h2" id="f-photo">Hewn Photo.</h2>
+          <p class="line">Thumbnails, covers and any picture, in the same app.</p>
+          <ul>
+            <li>Layers, text, shapes and stickers</li>
+            <li>Cut out a subject on your computer</li>
+            <li>Adjust, filters, retouch and templates</li>
+          </ul>
+        </div>
+        <div class="stage">
+          <div class="bg" aria-hidden="true"><img src="assets/media/hero.webp" alt="" loading="lazy" width="1600" height="900"></div>
+          <div class="frame reveal zoom" style="--z:1.5;--x:0;--ar:1.04">
+            <img src="assets/media/photo-adjust-1500.webp" loading="lazy"
+              srcset="assets/media/photo-adjust-900.webp 900w, assets/media/photo-adjust-1500.webp 1500w, assets/media/photo-adjust-2256.webp 2256w"
+              sizes="(min-width: 1000px) 640px, calc(100vw - 72px)" width="1500" height="960"
+              alt="Hewn Photo: a 'GRAND CANYON' thumbnail on the canvas, with the tools on the left and the Adjust sliders and Layers on the right.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature flip" aria-labelledby="f-generate">
+      <div class="wrap">
+        <div class="copy reveal">
+          <h2 class="h2" id="f-generate">Make pictures with your own ChatGPT or Gemini.</h2>
+          <p class="line">Generate, expand or vary a picture with the account you already have. It lands as a new layer, so your picture stays as it is.</p>
+        </div>
+        <div class="stage">
+          <div class="bg" aria-hidden="true"><img src="assets/media/stage-sunset.webp" alt="" loading="lazy" width="1600" height="900"></div>
+          <div class="frame reveal zoom" style="--z:1.85;--x:0.46;--ar:0.78">
+            <img src="assets/media/photo-generate-1500.webp" loading="lazy"
+              srcset="assets/media/photo-generate-900.webp 900w, assets/media/photo-generate-1500.webp 1500w, assets/media/photo-generate-2080.webp 2080w"
+              sizes="(min-width: 1000px) 640px, calc(100vw - 72px)" width="1500" height="1042"
+              alt="Hewn Photo's Generate panel: choose ChatGPT, Gemini, Higgsfield or another connector, then Generate, Expand, Variations or Make my draft better.">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="scrub" aria-label="Privacy">
+    <div class="wrap"><p data-scrub>Your footage stays on your computer. Hewn has no servers, no accounts and no tracking.</p></div>
+  </section>
+
+  <section aria-label="More">
+    <div class="wrap">
+      <div class="cards">
+        <div class="card reveal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 4.6 2.9 7.4 8 8-5.1.6-7.6 3.4-8 8-.4-4.6-2.9-7.4-8-8 5.1-.6 7.6-3.4 8-8Z"/></svg><h3>Your own Claude</h3><p>Hewn runs your Claude Code on your computer, with your plan or API key.</p></div>
+        <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3Z"/></svg><h3>You decide</h3><p>Every change Claude makes waits for you. Keep it, or don't.</p></div>
+        <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><h3>Updates itself</h3><p>New betas download in the background and install when you're ready.</p></div>
+        <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><h3>iPhone soon</h3><p>Hewn for iPhone is coming to TestFlight.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 class="h2 reveal" id="faq-title">Questions</h2>
+      <details>
+        <summary>Is Hewn free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Yes. Hewn is a free beta, with no account and no watermark.</p>
+      </details>
+      <details>
+        <summary>What do I need for the Claude features?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>Claude Code on your computer, signed in with your Claude plan or an API key. Everything else in Hewn works without it. <a href="support.html#claude">How to connect Claude</a>.</p>
+      </details>
+      <details>
+        <summary>Which computers does it run on?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>A Mac with Apple Silicon (M1 or newer) on macOS 13.5 or newer, or a PC with Windows 10 or 11 (64-bit). Hewn doesn't run on Intel Macs.</p>
+      </details>
+      <details>
+        <summary>Does Hewn see my videos?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>No. Hewn has no servers, so your projects stay on your computer. When you ask Claude, ChatGPT or Gemini for something, what that job needs goes from your computer to them, under your own account. <a href="privacy.html">Privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>Why does Windows warn me when I install it?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>The Windows beta isn't signed yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>. <a href="support.html#install">Installing Hewn</a>.</p>
+      </details>
+      <details>
+        <summary>Is there an iPhone app?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <p>It's coming to TestFlight soon.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <div class="marquee" aria-hidden="true">
+      <div data-marquee="1">Cut · Captions · Titles · Transitions · Keyframes · Thumbnails · </div>
+      <div data-marquee="-1">Thumbnails · Keyframes · Transitions · Titles · Captions · Cut · </div>
+    </div>
+    <div class="wrap reveal">
+      <h2 class="h2" id="closing-title">Start your next edit.</h2>
+      <div class="buttons">
+        <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/gitseff/hewn-releases/releases/download/v0.9.0-beta.3/Hewn-0.9.0-beta.3-arm64.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download for Mac</a>
+        <a class="btn btn-glass btn-lg" data-dl="win" href="https://github.com/gitseff/hewn-releases/releases/download/v0.9.0-beta.3/Hewn-Setup-0.9.0-beta.3.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download for Windows</a>
+      </div>
+      <p class="fine"><span data-dl-version>Free beta 0.9.0-beta.3.</span> <a href="https://github.com/gitseff/hewn-releases/releases">All versions</a> · <a href="support.html#install">How to install</a></p>
+    </div>
+  </section>
+</main>
+<!--#include footer-->
+<script src="assets/js/download.js?v={{hash:assets/js/download.js}}"></script>
+<script src="assets/js/motion.js?v={{hash:assets/js/motion.js}}" defer></script>
+</body>
+</html>
