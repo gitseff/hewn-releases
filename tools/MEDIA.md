@@ -14,11 +14,12 @@ Hewn's own scripted-run hooks (`--script` / `--photo-script`, as its end-to-end 
   with Watch live on. Claude's side was Hewn's test stand-in for Claude Code (`tests/fakes/fake-claude.mjs`), which
   calls Hewn's real tools in a fixed order with short pauses: add a title, add the music, turn the river clip down,
   add a chapter card, a dissolve and captions, cut the end of the last shot, keyframe a slow zoom, finish. The
-  cursor, the step list, the live preview, Before/After and Accept are Hewn's own.
+  cursor, the step list, the live preview, Before/After and the review are Hewn's own. The clip ends on the review,
+  just before Accept is pressed.
   Recorded in real time at 60 fps from the window at 2x (Chromium's own capture of the window, H.264), after a warm
   start (proxies, thumbnails and waveforms already made), and checked: every app frame on which Claude's cursor
   moved has a recorded frame, and the app drew no long frames. The web files are constant 60 fps (a still screen
-  repeats its frame), hold the last second, then fade back to the first frame so the clip loops.
+  repeats its frame), hold the last frame, then fade back to the first frame so the clip loops.
 - **Stills** (`app-review`, `editor-captions`, `studio-graphics`, `photo-*`): window captures at 2x, cropped. Studio's
   chapter card is drawn by Studio's real motion-graphics kit.
 - **Backdrops** (`hero`, `stage-*`): frames of the same footage.
