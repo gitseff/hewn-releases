@@ -1,0 +1,111 @@
+// node --test tools/
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import vm from 'node:vm'
+import { render } from './build.mjs'
+
+const HERE = import.meta.dirname
+const DOWNLOAD_JS = readFileSync(join(HERE, '..', 'site', 'assets', 'js', 'download.js'), 'utf8')
+
+test('render: partials, the current page in the nav, and content hashes', () => {
+  const partial = (n) => ({ nav: '<a href="support.html"{{current:support}}>S</a><a href="privacy.html"{{current:privacy}}>P</a>\n' })[n]
+  const out = render('<!--#include nav page="support"-->|<link href="x.css?v={{hash:assets/css/site.css}}">', partial)
+  assert.equal(out.split('|')[0], '<a href="support.html" aria-current="page">S</a><a href="privacy.html">P</a>')
+  assert.match(out, /x\.css\?v=[0-9a-f]{10}"/)
+  assert.throws(() => render('{{oops}}', partial), /unresolved/)
+})
+
+// ── The download buttons ──
+const asset = (name) => ({ name, browser_download_url: `https://github.com/gitseff/hewn-releases/releases/download/v/${name}` })
+function runDownload(releases, ua = 'Mozilla/5.0 (Macintosh)') {
+  const els = {
+    mac: [{ href: 'old-mac', dataset: {} }],
+    win: [{ href: 'old-win', dataset: {} }],
+    ver: [{ textContent: 'Free beta old.' }]
+  }
+  const document = {
+    querySelectorAll: (s) => (s === '[data-dl="mac"]' ? els.mac : s === '[data-dl="win"]' ? els.win : s === '[data-dl-version]' ? els.ver : [])
+  }
+  let done
+  const finished = new Promise((r) => (done = r))
+  const fetch = async () => ({ ok: true, json: async () => releases })
+  const ctx = { document, navigator: { userAgent: ua }, fetch, window: {}, module: { exports: {} } }
+  ctx.window.fetch = fetch
+  vm.runInNewContext(DOWNLOAD_JS, ctx)
+  setTimeout(() => done(els), 20)
+  return finished.then(() => ({ els, pick: ctx.module.exports.pickRelease }))
+}
+
+test('download buttons go to the newest release that has both a .dmg and an .exe', async () => {
+  const { els } = await runDownload([
+    { tag_name: 'v0.10.0-beta.1', draft: true, assets: [asset('a.dmg'), asset('a.exe')] },
+    { tag_name: 'v0.9.1-beta.1', draft: false, assets: [asset('Hewn-0.9.1.dmg')] },
+    { tag_name: 'v0.9.0-beta.4', draft: false, assets: [asset('Hewn-0.9.0-beta.4-arm64.dmg'), asset('Hewn-0.9.0-beta.4-arm64.dmg.blockmap'), asset('Hewn-Setup-0.9.0-beta.4.exe')] },
+    { tag_name: 'v0.9.0-beta.3', draft: false, assets: [asset('old.dmg'), asset('old.exe')] }
+  ])
+  assert.equal(els.mac[0].href, 'https://github.com/gitseff/hewn-releases/releases/download/v/Hewn-0.9.0-beta.4-arm64.dmg')
+  assert.equal(els.win[0].href, 'https://github.com/gitseff/hewn-releases/releases/download/v/Hewn-Setup-0.9.0-beta.4.exe')
+  assert.equal(els.ver[0].textContent, 'Free beta 0.9.0-beta.4.')
+})
+
+test('download buttons keep their links when no release has both installers, or GitHub answers oddly', async () => {
+  for (const answer of [[], [{ tag_name: 'v1', draft: false, assets: [asset('x.dmg')] }], { message: 'rate limited' }]) {
+    const { els } = await runDownload(answer)
+    assert.equal(els.mac[0].href, 'old-mac')
+    assert.equal(els.win[0].href, 'old-win')
+    assert.equal(els.ver[0].textContent, 'Free beta old.')
+  }
+})
+
+// ── The checker ──
+function site(files) {
+  const dir = mkdtempSync(join(tmpdir(), 'hewn-site-'))
+  const base = {
+    'index.html': '<a href="support.html#install">i</a><a data-dl="mac" href="https://github.com/gitseff/hewn-releases/releases/download/v1/H.dmg">m</a><a data-dl="win" href="https://github.com/gitseff/hewn-releases/releases/download/v1/H.exe">w</a><img src="a.webp" alt="">',
+    'privacy.html': '<p>p</p>',
+    'support.html': '<h2 id="install">i</h2>',
+    'icon.svg': '<svg/>',
+    CNAME: 'tryhewn.app\n',
+    'a.webp': 'x'
+  }
+  for (const [name, text] of Object.entries({ ...base, ...files })) {
+    if (text === null) continue
+    mkdirSync(join(dir, name, '..'), { recursive: true })
+    writeFileSync(join(dir, name), text)
+  }
+  const r = spawnSync(process.execPath, [join(HERE, 'check.mjs'), dir], { encoding: 'utf8' })
+  return { ok: r.status === 0, out: r.stdout + r.stderr }
+}
+
+test('check: a healthy site passes', () => {
+  const r = site({})
+  assert.ok(r.ok, r.out)
+})
+
+test('check: fails on a missing required page, a wrong CNAME, a broken link or anchor, a missing picture', () => {
+  assert.match(site({ 'privacy.html': null }).out, /missing privacy\.html/)
+  assert.match(site({ CNAME: 'example.com' }).out, /CNAME/)
+  assert.match(site({ 'index.html': '<a href="nope.html">x</a>' }).out, /nope\.html is missing/)
+  assert.match(site({ 'index.html': '<a href="support.html#nope">x</a>' }).out, /no #nope/)
+  assert.match(site({ 'index.html': '<img srcset="a.webp 1x, b.webp 2x" alt="">' }).out, /b\.webp is missing/)
+})
+
+test('check: fails when a page or stylesheet loads anything from another site', () => {
+  assert.match(site({ 'index.html': '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter">' }).out, /from another site/)
+  assert.match(site({ 'index.html': '<script src="https://www.googletagmanager.com/gtag/js"></script>' }).out, /from another site/)
+  assert.match(site({ 'index.html': '<img src="//cdn.example.com/x.png" alt="">' }).out, /from another site/)
+  assert.match(site({ 's.css': '@font-face { src: url(https://fonts.gstatic.com/x.woff2) }' }).out, /from another site/)
+  assert.match(site({ 'a.js': 'fetch("https://plausible.io/api/event")' }).out, /talks to https:\/\/plausible\.io/)
+  assert.ok(site({ 'a.js': 'fetch("https://api.github.com/repos/gitseff/hewn-releases/releases")' }).ok)
+  // A plain link to another site is fine, and so is the canonical address.
+  assert.ok(site({ 'index.html': '<link rel="canonical" href="https://tryhewn.app/"><a href="https://github.com/x">g</a>' }).ok)
+})
+
+test('check: fails when a download button goes anywhere but a GitHub release installer', () => {
+  assert.match(site({ 'index.html': '<a data-dl="mac" href="https://example.com/H.dmg">m</a>' }).out, /download button mac/)
+  assert.match(site({ 'index.html': '<a data-dl="win" href="https://github.com/gitseff/hewn-releases/releases/download/v1/H.dmg">w</a>' }).out, /download button win/)
+})
