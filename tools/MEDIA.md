@@ -10,11 +10,15 @@ Hewn's own scripted-run hooks (`--script` / `--photo-script`, as its end-to-end 
   - [Time-lapse of clouds over the canyon](https://commons.wikimedia.org/wiki/File:B-roll_Video_-_Time-lapse_of_Clouds_over_the_Canyon_-_November_20,_2025_(55087231001).webm) (also the hero background)
   - [Cape Royal sunset time-lapse](https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park_B-roll_Video-_Cape_Royal_Sunset_-_Time-lapse_(8661965788).webm)
   - [River rapids, slow motion](https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park_B-roll_Video-_River_Rapids_-_Slow_Motion_(8660897919).webm)
-- **Watch live** (`watch-live-*`): a real Claude job in the app with Watch live on. Claude's side was Hewn's test
-  stand-in for Claude Code (`tests/fakes/fake-claude.mjs`), which calls Hewn's real tools in a fixed order: add a
-  title, add the music, add a chapter card, add a dissolve, finish. The cursor, the captions, the live preview and
-  the review are Hewn's own. Recorded frame by frame from the window, a few dead seconds at the start of the job
-  cut out.
+- **Watch live** (`watch-live-*`, and the `app-review` still): one continuous take of a real Claude job in the app
+  with Watch live on. Claude's side was Hewn's test stand-in for Claude Code (`tests/fakes/fake-claude.mjs`), which
+  calls Hewn's real tools in a fixed order with short pauses: add a title, add the music, turn the river clip down,
+  add a chapter card, a dissolve and captions, cut the end of the last shot, keyframe a slow zoom, finish. The
+  cursor, the step list, the live preview, Before/After and Accept are Hewn's own.
+  Recorded in real time at 60 fps from the window at 2x (Chromium's own capture of the window, H.264), after a warm
+  start (proxies, thumbnails and waveforms already made), and checked: every app frame on which Claude's cursor
+  moved has a recorded frame, and the app drew no long frames. The web files are constant 60 fps (a still screen
+  repeats its frame), hold the last second, then fade back to the first frame so the clip loops.
 - **Stills** (`app-review`, `editor-captions`, `studio-graphics`, `photo-*`): window captures at 2x, cropped. Studio's
   chapter card is drawn by Studio's real motion-graphics kit.
 - **Backdrops** (`hero`, `stage-*`): frames of the same footage.

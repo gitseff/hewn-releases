@@ -209,7 +209,7 @@ p { margin: 0; }
 .story-say p { transition: opacity 300ms var(--ease); }
 .story-stage { margin-top: 28px; }
 .story-stage .frame { max-width: 1080px; margin: 0 auto; position: relative; }
-.story-stage video { aspect-ratio: 1920 / 1108; }
+.story-stage video { aspect-ratio: 1920 / 1106; }
 .live-dot {
   position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff;
@@ -349,4 +349,4 @@ footer .brand img { width: 20px; height: 20px; }
   .stage .frame.zoom { margin: 20px 0 20px 16px; border-radius: 14px 0 0 14px; border-right: 0; }
 }
 /* The pinned story fits the screen: the recording never pushes the steps off the top. */
-@media (min-width: 640px) { .js-motion .story-stage .frame { max-width: min(1080px, calc((100vh - 280px) * 1.733)); } }
+@media (min-width: 640px) { .js-motion .story-stage .frame { max-width: min(1080px, calc((100vh - 280px) * 1.736)); } }
