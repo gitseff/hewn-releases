@@ -47,11 +47,14 @@ for (const s of only('stills') ? STILLS : []) {
   }
 }
 
-// The Watch live clip (motion.js STEPS ends Keep at LEN, before the fade): one continuous real-time take at 60 fps (2x), from typing the request to Accept. It is made
-// constant 60 fps (a still screen repeats its frame), holds its last second, then fades back to its first frame so
-// it loops cleanly. H.264 High, yuv420p, faststart: 1920 wide for computers, 1280 wide for phones.
+// The Watch live clip: one continuous real-time take at 60 fps (2x), from typing the request to the review with
+// Before/After compared and Accept showing. It stops at LEN, 0.1 s before Accept is pressed: Hewn beta 3's job card
+// then shows a wrong change count (fixed in Hewn), so no frame after the press is used. It is made constant 60 fps
+// (a still screen repeats its frame), holds its last frame, then fades back to its first frame so it loops cleanly.
+// motion.js's Keep step stops at LEN, inside the hold, before the fade. H.264 High, yuv420p, faststart: 1920 wide for
+// computers, 1280 wide for phones.
 const WATCH = join(raw, 'watch-take-60.mp4')
-const LEN = 37.2, HOLD = 1.0, FADE = 0.6
+const LEN = 36.2, HOLD = 1.2, FADE = 0.6
 const watchVf = (w) =>
   `[0]trim=0:${LEN},setpts=PTS-STARTPTS,fps=60,scale=${w}:-2:flags=lanczos,setsar=1,format=yuv420p,split[m][f];` +
   `[f]trim=end_frame=1,loop=loop=${Math.round(FADE * 60)}:size=1:start=0,setpts=N/60/TB[first];` +
