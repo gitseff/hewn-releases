@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Hewn privacy policy</title>
+<meta name="description" content="What Hewn keeps on your device and what it sends, and to whom.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="icon.svg" alt="">Hewn</a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html" aria-current="page">Privacy</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Privacy policy</h1>
+  <p class="muted">Effective 2 December 2026. This covers Hewn for Mac and Windows and Hewn for iPhone.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>Hewn has no servers and no accounts. We (the people who make Hewn) don't receive your projects, photos,
+    prompts or keys.</li>
+    <li>Hewn has no analytics, no crash reporting and no ads. It doesn't track you.</li>
+    <li>Your projects, photos and settings stay on your own computer or phone.</li>
+    <li>Hewn connects to other services only to download its tools and updates, or when you use an AI feature
+    with your own account. Those requests go straight from your device to that service.</li>
+  </ul>
+
+  <h2>What stays on your device</h2>
+  <ul>
+    <li><strong>Video projects</strong> are saved where you choose to save them.</li>
+    <li><strong>Photos</strong> are saved in <code>Documents/Hewn/Photos</code> (templates in its
+    <code>Templates</code> folder).</li>
+    <li><strong>Settings, logs and downloaded tools</strong> are kept in Hewn's own folder: on a Mac,
+    <code>~/Library/Application Support/Hewn</code>; on Windows, Hewn's folders under <code>AppData</code>.</li>
+    <li><strong>API keys</strong> you enter (a Claude API key or a Gemini API key) are encrypted with your
+    system's own protection (the Mac keychain, or Windows' protection for your user account) and stored in Hewn's
+    folder. Hewn uses a key only for the service it belongs to.</li>
+    <li><strong>Background removal</strong> (Cut out) and <strong>captions</strong> (Whisper) run on your own
+    computer.</li>
+  </ul>
+
+  <h2>When Hewn uses the internet</h2>
+
+  <h3>Updates</h3>
+  <p>Beta builds check GitHub for a new version 30 seconds after they start, then every 4 hours while
+  <strong>Update automatically</strong> is on, and download updates from GitHub. GitHub sees the request like any
+  web request (for example, your IP address). The download links on this site also go to GitHub.</p>
+
+  <h3>First start: FFmpeg</h3>
+  <p>Hewn needs FFmpeg, the video engine. If your computer doesn't already have it, Hewn downloads a fixed version
+  once and checks its checksum: on Windows from <code>github.com</code>, on a Mac from
+  <code>ffmpeg.martin-riedl.de</code>.</p>
+
+  <h3>Studio (optional)</h3>
+  <p>Studio adds editing tools for Claude (motion graphics, sound, transcription). When Hewn starts and Studio isn't
+  set up yet, it sets itself up in the background (a large download). You can stop it with <strong>Pause</strong> on its setup card. Depending on your computer, it downloads fixed versions of Python,
+  Node, FFmpeg, Whisper and other open-source parts, and Whisper's speech models, from these places:
+  <code>github.com</code>,
+  <code>raw.githubusercontent.com</code>, <code>nodejs.org</code>, <code>api.nuget.org</code>,
+  <code>www.osxexperts.net</code>, <code>ffmpeg.martin-riedl.de</code>, <code>pypi.org</code>,
+  <code>files.pythonhosted.org</code>, <code>download.pytorch.org</code>, <code>registry.npmjs.org</code> and
+  <code>openaipublic.azureedge.net</code>.</p>
+  <p>Studio's tools are open-source programs that Claude runs on your computer. Some of them use the internet
+  while they work. For example, they send search words to Openverse and download sounds (from Freesound and
+  similar libraries), download models from Hugging Face, and load fonts and code libraries from Google Fonts and
+  jsDelivr when motion graphics render. A few connect to services such as HeyGen only if you sign in to them
+  yourself. HyperFrames' own usage reporting is turned off.</p>
+  <p>If you turn on <strong>Let Claude download reference videos from links you paste</strong> (off by default),
+  Hewn downloads the videos at those links.</p>
+
+  <h3>AI features with your own accounts</h3>
+  <p>All of these are optional. Hewn works without them. When you use one, Hewn sends what that job needs (your
+  request, and the text, pictures or video details of the project it works on) from your device to that provider,
+  under your own account with them. Their privacy policies apply to what they receive.</p>
+  <table>
+    <tr><th>Feature</th><th>Where it goes</th></tr>
+    <tr><td>Claude (Claude Code)</td><td>Hewn runs your own Claude Code on your computer, signed in to your
+    Anthropic account (or with your Claude API key). Claude Code sends your requests and the project content it
+    works on to Anthropic.</td></tr>
+    <tr><td>Higgsfield</td><td>Through the Higgsfield connector in your own Claude account, under your Higgsfield
+    account. Claude sends your prompt to Higgsfield. Hewn uploads one of your pictures to Higgsfield only after you
+    allow sending pictures, and downloads the pictures Higgsfield makes.</td></tr>
+    <tr><td>Gemini</td><td>With your own Gemini API key, Hewn sends your prompt and the pictures you chose to
+    Google (<code>generativelanguage.googleapis.com</code>). When you press <strong>Test</strong> in Settings, Hewn sends only the key
+    there, to check that it works.</td></tr>
+    <tr><td>ChatGPT (Codex)</td><td>If you connect ChatGPT, Hewn installs OpenAI's Codex from
+    <code>registry.npmjs.org</code>. You sign in with Codex's own sign-in in your browser; Hewn never reads Codex's
+    login. Codex then sends your prompt and pictures to OpenAI under your account.</td></tr>
+    <tr><td>ChatGPT (by hand)</td><td>Hewn puts your prompt on the clipboard, puts the pictures in a folder and opens
+    ChatGPT. Nothing is sent until you send it yourself. Hewn then watches your Downloads folder for the new picture
+    you save, to bring it in.</td></tr>
+  </table>
+
+  <h3>Feedback</h3>
+  <p><strong>Send feedback</strong> opens a new email in your own email app, with your Hewn version and system
+  version filled in. Nothing is sent unless you send that email.</p>
+
+  <h2>Hewn for iPhone</h2>
+  <ul>
+    <li>The iPhone app doesn't connect to the internet. It sends nothing to us or to anyone else.</li>
+    <li>Projects are kept in the app's own storage on your iPhone.</li>
+    <li><strong>Photos:</strong> Hewn opens the videos and photos you pick, and saves finished videos to your
+    photo library when you ask it to (add-only access).</li>
+    <li><strong>Camera and microphone:</strong> used only when you record a clip or a voiceover in Hewn.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Hewn is not directed at children under 13, and we don't knowingly collect anyone's personal information.</p>
+
+  <h2>Changes</h2>
+  <p>If a new version of Hewn sends anything new, we'll update this policy before that version is released, and
+  change the date at the top.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy: see the <a href="support.html">support page</a>.</p>
+</div></main>
+<footer><div class="wrap">
+  Hewn · <a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/gitseff/hewn-releases/releases">Releases</a>
+</div></footer>
+</body>
+</html>

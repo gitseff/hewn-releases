@@ -1,0 +1,71 @@
+/* Hewn's pages: the app's own tokens (src/renderer/src/styles.css), light and dark. No web fonts, no scripts. */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --text: #1d1d1f;
+  --text-2: rgba(60, 60, 67, 0.72);
+  --hairline: rgba(60, 60, 67, 0.18);
+  --accent: #0071e3;
+  --accent-fill: #0071e3;
+  --accent-hover: #0068d6;
+  --accent-text: #0066cc;
+  --accent-ink: #ffffff;
+  --accent-tint: rgba(0, 113, 227, 0.1);
+  --radius-card: 16px;
+  --radius-sm: 12px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --text: #ffffff;
+    --text-2: rgba(235, 235, 245, 0.6);
+    --hairline: rgba(84, 84, 88, 0.5);
+    --accent: #0a84ff;
+    --accent-text: #409cff;
+    --accent-tint: rgba(10, 132, 255, 0.16);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.55 var(--font-sans);
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header.top { border-bottom: 1px solid var(--hairline); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 19px; }
+.brand img { width: 30px; height: 30px; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a { color: var(--text-2); text-decoration: none; font-size: 15px; }
+nav a:hover, nav a[aria-current="page"] { color: var(--text); }
+main { padding: 40px 0 56px; }
+h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; }
+h2 { font-size: 22px; letter-spacing: -0.01em; margin: 36px 0 10px; }
+h3 { font-size: 18px; margin: 24px 0 6px; }
+p, ul, ol { margin: 0 0 14px; }
+li { margin-bottom: 6px; }
+a { color: var(--accent-text); }
+.lead { font-size: 20px; color: var(--text-2); max-width: 36em; }
+.muted { color: var(--text-2); font-size: 15px; }
+.tag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent-text); background: var(--accent-tint); border-radius: 999px; padding: 2px 10px; margin-bottom: 14px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 10px; }
+.btn { display: inline-block; padding: 12px 20px; border-radius: var(--radius-sm); font-weight: 600; text-decoration: none; background: var(--accent-fill); color: var(--accent-ink); }
+.btn:hover { background: var(--accent-hover); }
+.btn.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--hairline); }
+.btn.secondary:hover { background: var(--accent-tint); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0; }
+.card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); padding: 18px; }
+.card h3 { margin-top: 0; }
+.card p { margin: 0; color: var(--text-2); font-size: 15px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0 18px; display: block; overflow-x: auto; }
+th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--hairline); }
+th { font-weight: 600; }
+code { font: 0.9em ui-monospace, 'SF Mono', Menlo, Consolas, monospace; background: var(--surface); padding: 1px 5px; border-radius: 6px; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--hairline); padding: 22px 0 40px; color: var(--text-2); font-size: 14px; }
+footer a { color: var(--text-2); }

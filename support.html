@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Hewn support</title>
+<meta name="description" content="How to install Hewn, connect Claude, and get help.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="icon.svg" alt="">Hewn</a>
+  <nav>
+    <a href="./">Home</a>
+    <a href="support.html" aria-current="page">Support</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Support</h1>
+  <p class="lead">Hewn is in beta, so things may break. Here's how to get it running and how to tell us when
+  something goes wrong.</p>
+
+  <h2 id="help">Getting help</h2>
+  <p>Report a bug, ask a question or suggest an idea on GitHub. You need a free GitHub account. Issues there are
+  public, so please don't post API keys or anything private.</p>
+  <div class="buttons">
+    <a class="btn" href="https://github.com/gitseff/hewn-releases/issues/new/choose">Open an issue</a>
+    <a class="btn secondary" href="https://github.com/gitseff/hewn-releases/issues">See existing issues</a>
+  </div>
+  <p>Please include your Hewn version (in <strong>Settings → About</strong>) and whether you use a Mac or Windows.
+  In the app, <strong>Send feedback</strong> (click <strong>Beta</strong> at the top of the window) starts an email
+  with your version and system already filled in.</p>
+
+  <h2 id="install">Installing Hewn</h2>
+  <p>Download the newest beta from the <a href="https://github.com/gitseff/hewn-releases/releases">releases
+  page</a>. Ignore the other files there (<code>.zip</code>, <code>.blockmap</code>, <code>.yml</code>): Hewn uses
+  them to update itself.</p>
+
+  <h3>Mac (Apple Silicon, M1 or newer)</h3>
+  <ol>
+    <li>Download <code>Hewn-…-arm64.dmg</code> and open it. Click <strong>Agree</strong> to accept the licence.</li>
+    <li>Drag <strong>Hewn</strong> onto the <strong>Applications</strong> folder, then open Hewn from
+    Applications.</li>
+    <li>The first time, macOS stops it with <strong>"Hewn" Not Opened</strong>, because this beta isn't registered
+    with Apple yet. Click <strong>Done</strong>.</li>
+    <li>Open <strong>System Settings → Privacy &amp; Security</strong>. Scroll down to <strong>"Hewn" was blocked to
+    protect your Mac</strong> and click <strong>Open Anyway</strong>. Enter your Mac password.</li>
+    <li>Click <strong>Open</strong> in the next box. From now on Hewn opens normally.</li>
+  </ol>
+  <p class="muted">On macOS 14 and earlier you can also right-click Hewn in Applications and choose
+  <strong>Open</strong>. Hewn doesn't run on Intel Macs.</p>
+  <p><strong>Updates on a Mac:</strong> Hewn tells you when a new version is out. Click <strong>Download</strong>,
+  open the new <code>.dmg</code> and drag Hewn onto Applications again (choose <strong>Replace</strong>). Your
+  projects stay where they are. You may need <strong>Open Anyway</strong> once more.</p>
+
+  <h3>Windows (10 or 11, 64-bit)</h3>
+  <ol>
+    <li>Download and run <code>Hewn-Setup-….exe</code>.</li>
+    <li>Windows may show <strong>"Windows protected your PC"</strong> (SmartScreen), because this beta isn't signed
+    yet. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+    <li>Accept the licence and finish the installer. Hewn installs for your user only and needs no admin
+    password.</li>
+  </ol>
+  <p><strong>Updates on Windows</strong> happen by themselves: Hewn downloads the new version in the background and
+  shows <strong>Update ready</strong>. You can turn this off in <strong>Settings → Updates</strong>.</p>
+
+  <h3>The first start</h3>
+  <p>Hewn downloads FFmpeg (the video engine) once when it first starts, unless your computer already has it. This
+  takes a minute or two.</p>
+
+  <h2 id="claude">Connecting Claude</h2>
+  <p>Hewn's Claude panel works with <strong>your own Claude Code</strong> (with a Claude subscription or an API
+  key). Nothing goes through Hewn's own servers; there aren't any. Everything else in Hewn works without it.</p>
+  <ol>
+    <li>Install Claude Code from
+    <a href="https://docs.claude.com/en/docs/claude-code/setup">Anthropic's setup page</a> and sign in.</li>
+    <li>Open the Claude panel in Hewn and follow the <strong>Connect</strong> steps.</li>
+  </ol>
+  <p>Other connections (ChatGPT, Gemini, Higgsfield) are in <strong>Settings → Connections</strong>, each with a
+  <strong>Test</strong> button. They use your own accounts with those services.</p>
+
+  <h2 id="studio">Studio</h2>
+  <p>Studio is optional. It gives Claude real editing tools in Hewn: motion graphics, sound and transcription. It is
+  a large download (often 10 to 40 minutes to set up). When Hewn starts and Studio isn't set up yet, it sets itself
+  up in the background; you can stop it with <strong>Pause</strong> on its setup card.
+  You can manage it from the Claude panel's settings (the gear button).</p>
+
+  <h2>Privacy</h2>
+  <p>Hewn has no servers, accounts, analytics or ads. Read the <a href="privacy.html">privacy policy</a> for what
+  it sends and where.</p>
+</div></main>
+<footer><div class="wrap">
+  Hewn · <a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a> · <a href="https://github.com/gitseff/hewn-releases/releases">Releases</a>
+</div></footer>
+</body>
+</html>
