@@ -49,7 +49,7 @@ for (const s of only('stills') ? STILLS : []) {
 
 // The Watch live clip: one continuous real-time take at 60 fps (2x), from typing the request to the review with
 // Before/After compared and Accept showing. It stops at LEN, 0.1 s before Accept is pressed: Hewn beta 3's job card
-// then shows a wrong change count (fixed in Hewn), so no frame after the press is used. It is made constant 60 fps
+// then shows a wrong change count (gitseff/Hewn#130 fixes it; re-take after the release that has it), so no frame after the press is used. It is made constant 60 fps
 // (a still screen repeats its frame), holds its last frame, then fades back to its first frame so it loops cleanly.
 // motion.js's Keep step stops at LEN, inside the hold, before the fade. H.264 High, yuv420p, faststart: 1920 wide for
 // computers, 1280 wide for phones.
