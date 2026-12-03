@@ -11,7 +11,7 @@
   var STEPS = [
     { from: 0, to: 5.4, say: 'Say what you want, in your own words.' },
     { from: 5.4, to: 30.5, say: "Claude's cursor moves through Hewn and makes each edit while you watch." },
-    { from: 30.5, to: 37.5, say: 'Every change waits for you. Compare Before and After, then keep it or not.' }
+    { from: 30.5, to: 37.2, say: 'Every change waits for you. Compare Before and After, then keep it or not.' }
   ]
   var story = $('.story')
   var video = $('[data-story]')

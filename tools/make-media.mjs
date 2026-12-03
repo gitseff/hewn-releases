@@ -47,7 +47,7 @@ for (const s of only('stills') ? STILLS : []) {
   }
 }
 
-// The Watch live clip: one continuous real-time take at 60 fps (2x), from typing the request to Accept. It is made
+// The Watch live clip (motion.js STEPS ends Keep at LEN, before the fade): one continuous real-time take at 60 fps (2x), from typing the request to Accept. It is made
 // constant 60 fps (a still screen repeats its frame), holds its last second, then fades back to its first frame so
 // it loops cleanly. H.264 High, yuv420p, faststart: 1920 wide for computers, 1280 wide for phones.
 const WATCH = join(raw, 'watch-take-60.mp4')
