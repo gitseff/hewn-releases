@@ -1,5 +1,5 @@
 // The home page's motion, all transform and opacity. People who prefer reduced motion get the plain page: no
-// video loops, no pinned story (its steps still work as buttons), and everything in place from the start.
+// video loops, and everything in place from the start. The "Watch Claude edit" video has its own player.js.
 ;(function () {
   'use strict'
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -7,56 +7,7 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)) }
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)) }
 
-  // ── The story: three steps of one real recording. Each step plays its part of the video, then holds. ──
-  var STEPS = [
-    { from: 0, to: 5.4, say: 'Say what you want, in your own words.' },
-    { from: 5.4, to: 30.5, say: "Claude's cursor moves through Hewn and makes each edit while you watch." },
-    { from: 30.5, to: 36.2, say: 'Every change waits for you. Compare Before and After, then keep it or not.' }
-  ]
-  var story = $('.story')
-  var video = $('[data-story]')
-  var say = $('[data-say]')
-  var buttons = $$('.step')
-  var current = -1
-  var stopAt = 0
-  function show(i, fromScroll) {
-    if (i === current) return
-    current = i
-    buttons.forEach(function (b, n) { b.setAttribute('aria-pressed', String(n === i)) })
-    if (say) say.textContent = STEPS[i].say
-    if (!video) return
-    if (reduce && !fromScroll) {
-      // No playing: the frame at the end of the step.
-      video.currentTime = STEPS[i].to - 0.05
-      return
-    }
-    stopAt = STEPS[i].to
-    try { video.currentTime = STEPS[i].from } catch (e) {}
-    var p = video.play()
-    if (p && p.catch) p.catch(function () {})
-  }
-  if (video) {
-    video.addEventListener('timeupdate', function () {
-      if (stopAt && video.currentTime >= stopAt - 0.04) { video.pause(); stopAt = 0 }
-    })
-  }
-  buttons.forEach(function (b, n) {
-    b.addEventListener('click', function () {
-      if (!reduce && story) {
-        // Scroll to where that step is pinned, so scrolling and the buttons agree.
-        var top = story.getBoundingClientRect().top + scrollY
-        var range = story.offsetHeight - innerHeight
-        scrollTo({ top: top + range * ((n + 0.5) / STEPS.length), behavior: 'smooth' })
-      }
-      current = -1
-      show(n, false)
-    })
-  })
-
-  if (reduce) {
-    if (video) video.preload = 'metadata'
-    return
-  }
+  if (reduce) return
 
   // ── The hero's ambient loop: fades in once it can play. ──
   var hero = $('[data-autoplay]')
@@ -110,12 +61,6 @@
     }
     var max = document.documentElement.scrollHeight - vh
     if (bar) bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0)
-    if (story && video) {
-      var r = story.getBoundingClientRect()
-      var range = story.offsetHeight - vh
-      var t = range > 0 ? clamp(-r.top / range, 0, 0.9999) : 0
-      if (r.top < vh && r.bottom > 0) show(Math.floor(t * STEPS.length), true)
-    }
     stages.forEach(function (bg) {
       var r = bg.parentNode.getBoundingClientRect()
       if (r.bottom < 0 || r.top > vh) return

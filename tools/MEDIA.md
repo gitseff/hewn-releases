@@ -19,7 +19,7 @@ Hewn's own scripted-run hooks (`--script` / `--photo-script`, as its end-to-end 
   Recorded in real time at 60 fps from the window at 2x (Chromium's own capture of the window, H.264), after a warm
   start (proxies, thumbnails and waveforms already made), and checked: every app frame on which Claude's cursor
   moved has a recorded frame, and the app drew no long frames. The web files are constant 60 fps (a still screen
-  repeats its frame), hold the last frame, then fade back to the first frame so the clip loops.
+  repeats its frame) and hold the last frame.
 - **Stills** (`app-review`, `editor-captions`, `studio-graphics`, `photo-*`): window captures at 2x, cropped. Studio's
   chapter card is drawn by Studio's real motion-graphics kit.
 - **Backdrops** (`hero`, `stage-*`): frames of the same footage.
