@@ -58,28 +58,41 @@
 
 <main id="main">
   <section class="story" id="watch" aria-labelledby="watch-title">
-    <div class="story-pin">
-      <div class="wrap">
-        <div class="story-head">
-          <span class="kicker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 4.6 2.9 7.4 8 8-5.1.6-7.6 3.4-8 8-.4-4.6-2.9-7.4-8-8 5.1-.6 7.6-3.4 8-8Z"/></svg>Watch live</span>
-          <h2 class="h2" id="watch-title" style="margin-top:10px">Watch Claude edit.</h2>
-          <ol class="steps">
-            <li><button class="step" type="button" aria-pressed="true" data-step="0"><b>1</b>Ask</button></li>
-            <li><button class="step" type="button" aria-pressed="false" data-step="1"><b>2</b>Watch</button></li>
-            <li><button class="step" type="button" aria-pressed="false" data-step="2"><b>3</b>Keep</button></li>
-          </ol>
-          <div class="story-say"><p data-say>Say what you want, in your own words.</p></div>
+    <div class="wrap story-head">
+      <span class="kicker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 4.6 2.9 7.4 8 8-5.1.6-7.6 3.4-8 8-.4-4.6-2.9-7.4-8-8 5.1-.6 7.6-3.4 8-8Z"/></svg>Watch live</span>
+      <h2 class="h2" id="watch-title">Watch Claude edit.</h2>
+    </div>
+    <div class="player" data-player>
+      <div class="player-screen">
+        <video muted playsinline controls preload="metadata" poster="assets/media/watch-live-poster.webp?v={{hash:assets/media/watch-live-poster.webp}}" width="1920" height="1106"
+          aria-label="A recording of Hewn: a request is typed to Claude. Claude's cursor adds a title and music, turns the river down, adds a chapter card, a dissolve and captions, trims the last shot and adds a slow zoom. Then the edit is compared Before and After, ready to accept.">
+          <source src="assets/media/watch-live-1920.mp4?v={{hash:assets/media/watch-live-1920.mp4}}" type="video/mp4" media="(min-width: 1100px)">
+          <source src="assets/media/watch-live-1280.mp4?v={{hash:assets/media/watch-live-1280.mp4}}" type="video/mp4">
+        </video>
+        <span class="player-big" aria-hidden="true" hidden>
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C8.9 4 8 4.4 8 5.2Z"/></svg>
+          <svg class="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>
+        </span>
+      </div>
+      <div class="player-seek" data-seek hidden>
+        <span style="flex-grow:5.4"><i></i></span><span style="flex-grow:25.1"><i></i></span><span style="flex-grow:6.5"><i></i></span>
+        <input type="range" min="0" max="37" step="1" value="0" aria-label="Position in the video">
+      </div>
+      <div class="player-foot">
+        <div class="player-controls" hidden>
+          <button class="player-btn" type="button" data-toggle aria-label="Play">
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C8.9 4 8 4.4 8 5.2Z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+          </button>
+          <button class="chip" type="button" data-t="0">Ask</button>
+          <button class="chip" type="button" data-t="5.4">Watch</button>
+          <button class="chip" type="button" data-t="30.5">Keep</button>
+          <button class="player-btn" type="button" data-replay aria-label="Replay from the start">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>
+          </button>
         </div>
-        <div class="story-stage">
-          <div class="frame">
-            <video muted playsinline preload="metadata" poster="assets/media/watch-live-poster.webp" width="1920" height="1106" data-story
-              aria-label="A recording of Hewn: a request is typed to Claude. Claude's cursor adds a title and music, turns the river down, adds a chapter card, a dissolve and captions, trims the last shot and adds a slow zoom. Then the edit is compared Before and After, ready to accept.">
-              <source src="assets/media/watch-live-1920.mp4" type="video/mp4" media="(min-width: 1100px)">
-              <source src="assets/media/watch-live-1280.mp4" type="video/mp4">
-            </video>
-            <span class="live-dot" aria-hidden="true">Claude</span>
-          </div>
-        </div>
+        <p class="player-caption" data-caption hidden></p>
+        <p class="player-note">Recorded in Hewn</p>
       </div>
     </div>
   </section>
@@ -236,6 +249,7 @@
 </main>
 <!--#include footer-->
 <script src="assets/js/download.js?v={{hash:assets/js/download.js}}"></script>
+<script src="assets/js/player.js?v={{hash:assets/js/player.js}}" defer></script>
 <script src="assets/js/motion.js?v={{hash:assets/js/motion.js}}" defer></script>
 </body>
 </html>

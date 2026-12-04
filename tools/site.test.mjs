@@ -61,6 +61,75 @@ test('download buttons keep their links when no release has both installers, or 
   }
 })
 
+// ── The "Watch Claude edit" video ──
+const player = (() => {
+  const ctx = { module: { exports: {} } }
+  vm.runInNewContext(readFileSync(join(HERE, '..', 'site', 'assets', 'js', 'player.js'), 'utf8'), ctx)
+  return ctx.module.exports
+})()
+function fakeVideo({ blocked = false } = {}) {
+  const on = {}
+  return {
+    paused: true, ended: false, currentTime: 0, blocked,
+    addEventListener: (n, f) => (on[n] = f),
+    play() { if (this.blocked) return Promise.reject(new Error('NotAllowedError')); this.paused = false; this.ended = false; return Promise.resolve() },
+    pause() { this.paused = true },
+    finish() { this.paused = true; this.ended = true; this.currentTime = 37; on.ended() }
+  }
+}
+const start = (auto, o) => { const v = fakeVideo(o); return { v, p: player.control(v, auto, () => {}) } }
+
+test('video: starts at 60% on screen, pauses when scrolled away, carries on from the same moment', () => {
+  const { v, p } = start(true)
+  p.seen(0.55); assert.equal(v.paused, true)
+  p.seen(0.6); assert.equal(v.paused, false)
+  v.currentTime = 12
+  p.seen(0.45); assert.equal(v.paused, false)
+  p.seen(0.3); assert.equal(v.paused, true)
+  assert.equal(p.resting(), false) // it will carry on by itself, so no big Play button
+  p.seen(0.9); assert.equal(v.paused, false)
+  assert.equal(v.currentTime, 12)
+})
+
+test('video: after the end it rests; only Replay, Play or a chapter starts it again', () => {
+  const { v, p } = start(true)
+  p.seen(1); v.finish()
+  p.seen(0); p.seen(1)
+  assert.equal(v.paused, true); assert.equal(v.currentTime, 37); assert.equal(p.resting(), true)
+  p.toggle(); assert.equal(v.paused, false); assert.equal(v.currentTime, 0)
+  v.finish(); p.playFrom(30.5); assert.equal(v.paused, false); assert.equal(v.currentTime, 30.5)
+})
+
+test('video: a Pause by the visitor holds through scrolling', () => {
+  const { v, p } = start(true)
+  p.seen(1); p.toggle(); assert.equal(v.paused, true)
+  p.seen(0); p.seen(1); assert.equal(v.paused, true)
+  p.toggle(); assert.equal(v.paused, false)
+})
+
+test('video: with reduced motion it never starts or resumes by itself', () => {
+  const { v, p } = start(false)
+  p.seen(1); assert.equal(v.paused, true); assert.equal(p.resting(), true)
+  p.toggle(); assert.equal(v.paused, false)
+  p.seen(0); p.seen(1); assert.equal(v.paused, true)
+})
+
+test('video: when the browser refuses to start it, the Play button shows and works', async () => {
+  const { v, p } = start(true, { blocked: true })
+  p.seen(1); await null
+  assert.equal(p.resting(), true)
+  v.blocked = false; p.toggle(); assert.equal(v.paused, false)
+})
+
+test('video: chapters and captions follow the time, and the page has a chapter for each start', () => {
+  const starts = [...readFileSync(join(HERE, '..', 'site', 'index.html'), 'utf8').matchAll(/data-t="([\d.]+)"/g)].map((m) => Number(m[1]))
+  assert.deepEqual(starts, [0, 5.4, 30.5])
+  assert.deepEqual([0, 5.3, 5.39, 30.4, 30.5, 37].map((t) => player.indexAt(starts, t)), [0, 0, 1, 1, 2, 2])
+  const at = player.CAPTIONS.map((c) => c[0])
+  assert.deepEqual([...at], [...at].sort((a, b) => a - b))
+  for (const s of starts) assert.ok(at.includes(s), `a caption starts with the chapter at ${s}`)
+})
+
 // ── The checker ──
 function site(files) {
   const dir = mkdtempSync(join(tmpdir(), 'hewn-site-'))
