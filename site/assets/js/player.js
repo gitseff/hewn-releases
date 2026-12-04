@@ -140,6 +140,7 @@
   })
   ;['pointerup', 'pointercancel'].forEach(function (n) { seek.addEventListener(n, function () { down = null }) })
   seek.addEventListener('click', seekTo)
+  seek.addEventListener('mousedown', function (e) { e.preventDefault() }) // a drag doesn't select the text below
 
   ;['play', 'pause', 'ended', 'seeking', 'seeked', 'loadedmetadata'].forEach(function (n) { video.addEventListener(n, draw) })
 
