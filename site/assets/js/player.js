@@ -119,30 +119,29 @@
 
   // Started from the controls while the video itself is off screen: bring it back too.
   function show() { video.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }) }
-  toggle.addEventListener('click', function () { if (video.paused) show(); player.toggle() })
-  video.addEventListener('click', player.toggle)
+  ;[toggle, video].forEach(function (el) { el.addEventListener('click', function () { if (video.paused) show(); player.toggle() }) })
   $('[data-replay]').addEventListener('click', function () { show(); player.playFrom(0) })
   chips.forEach(function (b, i) { b.addEventListener('click', function () { show(); player.playFrom(starts[i]) }) })
 
   // The progress bar: arrow keys through the range input; a click, a tap or a sideways drag anywhere on the bar.
   // A finger that lands on it to scroll the page doesn't move the video.
   range.addEventListener('input', function () { video.currentTime = Number(range.value) })
-  var downX = null, dragging = false
+  var down = null, dragging = false
   function seekTo(e) {
     var r = seek.getBoundingClientRect()
     video.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * length()
   }
-  seek.addEventListener('pointerdown', function (e) { if (e.button === 0) { downX = e.clientX; dragging = false; seek.setPointerCapture(e.pointerId) } })
+  seek.addEventListener('pointerdown', function (e) { if (e.button === 0) { down = e; dragging = false; seek.setPointerCapture(e.pointerId) } })
   seek.addEventListener('pointermove', function (e) {
-    if (downX === null) return
-    if (Math.abs(e.clientX - downX) > 8) dragging = true
+    if (!down) return
+    var dx = Math.abs(e.clientX - down.clientX)
+    if (dx > 8 && dx > Math.abs(e.clientY - down.clientY)) dragging = true
     if (dragging) seekTo(e)
   })
-  ;['pointerup', 'pointercancel'].forEach(function (n) { seek.addEventListener(n, function () { downX = null }) })
+  ;['pointerup', 'pointercancel'].forEach(function (n) { seek.addEventListener(n, function () { down = null }) })
   seek.addEventListener('click', seekTo)
 
-  ;['play', 'pause', 'ended'].forEach(function (n) { video.addEventListener(n, draw) })
-  ;['seeking', 'seeked', 'loadedmetadata'].forEach(function (n) { video.addEventListener(n, drawTime) })
+  ;['play', 'pause', 'ended', 'seeking', 'seeked', 'loadedmetadata'].forEach(function (n) { video.addEventListener(n, draw) })
 
   video.controls = false
   list('[hidden]').forEach(function (el) { el.hidden = false })
