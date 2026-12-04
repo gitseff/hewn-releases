@@ -191,35 +191,58 @@ p { margin: 0; }
 .h2 { font-size: clamp(32px, 5vw, 48px); line-height: 1.06; letter-spacing: -0.03em; }
 .line { margin-top: 12px; font-size: clamp(17px, 1.9vw, 19px); color: var(--text-2); max-width: 30em; }
 
-/* ───────── The story: Watch Claude edit ───────── */
-.story { position: relative; }
-.story-pin { padding: 72px 0 24px; }
-.story-head { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.steps { display: flex; justify-content: center; gap: 8px; margin: 24px auto 0; padding: 0; list-style: none; flex-wrap: wrap; }
-.steps li { display: contents; }
-.step {
-  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 999px;
-  font: 500 15px/1 var(--font-sans); color: var(--text-2); background: rgba(118, 118, 128, 0.14);
-  border: 0; cursor: pointer; transition: background-color 300ms var(--ease), color 300ms var(--ease);
+/* ───────── Watch Claude edit: a plain video with chapters (player.js) ───────── */
+.story { padding: 72px 0 40px; }
+.story-head { text-align: center; }
+.story-head .h2 { margin-top: 10px; }
+/* As big as the screen allows with its controls in view (0.576 is the recording's shape). Phones: edge to edge. */
+.player { width: 100%; max-width: min(1360px, calc((100vh - 104px) / 0.576)); max-width: min(1360px, calc((100svh - 104px) / 0.576)); margin: 28px auto 0; }
+.player-screen { position: relative; overflow: hidden; background: #0c0c0d; border: solid rgba(255, 255, 255, 0.1); border-width: 1px 0; }
+.player-screen video { width: 100%; height: auto; aspect-ratio: 1920 / 1106; cursor: pointer; }
+.player-big {
+  position: absolute; top: 50%; left: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%;
+  display: grid; place-items: center; pointer-events: none; color: #fff; background: rgba(0, 0, 0, 0.66);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 12px 40px rgba(0, 0, 0, 0.5);
+  opacity: 0; transition: opacity 200ms var(--ease);
 }
-.step b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text-2); transition: color 300ms; }
-.step[aria-pressed='true'] { color: var(--text); background: rgba(118, 118, 128, 0.32); }
-.step[aria-pressed='true'] b { color: var(--claude); }
-.story-say { margin-top: 18px; min-height: 3em; text-align: center; color: var(--text-2); font-size: 17px; }
-.story-say p { transition: opacity 300ms var(--ease); }
-.story-stage { margin-top: 28px; }
-.story-stage .frame { max-width: 1080px; margin: 0 auto; position: relative; }
-.story-stage video { aspect-ratio: 1920 / 1106; }
-.live-dot {
-  position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px;
-  padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff;
-  background: rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+.player.resting .player-big { opacity: 1; }
+.player-big svg { width: 32px; height: 32px; }
+.player [hidden], .player-big .i-replay, .player[data-state='ended'] .player-big .i-play,
+.player:not([data-state='playing']) .i-pause, .player[data-state='playing'] .player-btn .i-play { display: none; }
+.player[data-state='ended'] .player-big .i-replay { display: block; }
+.player-seek { position: relative; display: flex; align-items: center; gap: 4px; height: 32px; margin: 0 var(--gutter); cursor: pointer; touch-action: pan-y; }
+.player-seek span { flex: 1 1 0; height: 4px; border-radius: 2px; overflow: hidden; background: rgba(235, 235, 245, 0.24); transition: height 160ms var(--ease); }
+.player-seek i { display: block; height: 100%; background: var(--claude); transform: scaleX(0); transform-origin: left; }
+.player-seek input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+.player-seek:focus-within:has(:focus-visible) { outline: 3px solid rgba(10, 132, 255, 0.75); outline-offset: -2px; border-radius: 8px; }
+@media (hover: hover) { .player-seek:hover span { height: 6px; } }
+.player-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; padding: 0 var(--gutter); }
+.player-controls { display: flex; gap: 6px; width: 100%; margin-bottom: 6px; }
+.player-btn, .chip {
+  height: 44px; border: 0; border-radius: 22px; cursor: pointer; color: var(--text); background: rgba(118, 118, 128, 0.24);
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
 }
-.live-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--claude); }
-/* With motion, the stage pins while the page scrolls through the three steps (site.js picks the step). */
-.js-motion .story { height: 340vh; }
-.js-motion .story-pin { position: sticky; top: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; padding: 24px 0; }
-@media (max-height: 760px) and (min-width: 900px) { .js-motion .story-pin .h2 { font-size: 36px; } .story-stage { margin-top: 18px; } .story-say { margin-top: 12px; } }
+.player-btn { flex: none; width: 44px; display: grid; place-items: center; }
+.player-btn svg { width: 22px; height: 22px; }
+.chip { flex: 1; min-width: 0; padding: 0 4px; font: 500 15px/1 var(--font-sans); color: var(--text-2); background: rgba(118, 118, 128, 0.14); }
+.chip[aria-current] { color: #1a0d07; background: var(--claude); font-weight: 600; }
+@media (hover: hover) { .player-btn:hover, .chip:not([aria-current]):hover { color: var(--text); background: var(--raised-hover); } }
+.player-caption { width: 100%; font-size: 17px; line-height: 1.3; }
+.player-note { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+@media (min-width: 640px) {
+  .player { padding: 0 var(--gutter); max-width: calc(min(1360px, (100vh - 104px) / 0.576) + 2 * var(--gutter)); max-width: calc(min(1360px, (100svh - 104px) / 0.576) + 2 * var(--gutter)); }
+  .player-screen { border-width: 1px; border-radius: 14px; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55); }
+  .player-seek { margin: 0; }
+  .player-foot { padding: 0; }
+  .player-controls { width: auto; margin: 0; }
+  .chip { flex: none; padding: 0 18px; }
+  .player-big { width: 104px; height: 104px; margin: -52px 0 0 -52px; }
+  .player-big svg { width: 48px; height: 48px; }
+}
+@media (min-width: 700px) { .player-caption { width: auto; flex: 1; } .player-note { margin-left: auto; } }
+/* A phone on its side: the video fills the height and the controls come after it. */
+@media (max-height: 500px) and (min-width: 640px) { .player { max-width: calc((100svh - 12px) / 0.576 + 2 * var(--gutter)); } }
+@media (max-height: 500px) and (max-width: 639px) { .player { max-width: calc((100svh - 12px) / 0.576); } }
 
 /* ───────── Features ───────── */
 .feature { padding: 56px 0; }
@@ -348,5 +371,3 @@ footer .brand img { width: 20px; height: 20px; }
   .frame.zoom img { position: absolute; top: 0; left: 0; max-width: none; width: calc(var(--z) * 100%); transform: translateX(calc(var(--x) * -100%)); }
   .stage .frame.zoom { margin: 20px 0 20px 16px; border-radius: 14px 0 0 14px; border-right: 0; }
 }
-/* The pinned story fits the screen: the recording never pushes the steps off the top. */
-@media (min-width: 640px) { .js-motion .story-stage .frame { max-width: min(1080px, calc((100vh - 280px) * 1.736)); } }
