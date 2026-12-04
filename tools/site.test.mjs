@@ -24,7 +24,7 @@ const asset = (name) => ({ name, browser_download_url: `https://github.com/gitse
 function runDownload(releases, ua = 'Mozilla/5.0 (Macintosh)') {
   const els = {
     mac: [{ href: 'old-mac', dataset: {} }],
-    win: [{ href: 'old-win', dataset: {} }],
+    win: [{ href: 'old-win', dataset: {}, label: { textContent: 'Windows: back soon' }, querySelector() { return this.label } }],
     ver: [{ textContent: 'Free beta old.' }]
   }
   const document = {
@@ -37,27 +37,28 @@ function runDownload(releases, ua = 'Mozilla/5.0 (Macintosh)') {
   ctx.window.fetch = fetch
   vm.runInNewContext(DOWNLOAD_JS, ctx)
   setTimeout(() => done(els), 20)
-  return finished.then(() => ({ els, pick: ctx.module.exports.pickRelease }))
+  return finished.then(() => ({ els, pick: ctx.module.exports.pickAsset }))
 }
 
-test('download buttons go to the newest release that has both a .dmg and an .exe', async () => {
+test('each download button goes to the newest installer for its system', async () => {
   const { els } = await runDownload([
     { tag_name: 'v0.10.0-beta.1', draft: true, assets: [asset('a.dmg'), asset('a.exe')] },
-    { tag_name: 'v0.9.1-beta.1', draft: false, assets: [asset('Hewn-0.9.1.dmg')] },
-    { tag_name: 'v0.9.0-beta.4', draft: false, assets: [asset('Hewn-0.9.0-beta.4-arm64.dmg'), asset('Hewn-0.9.0-beta.4-arm64.dmg.blockmap'), asset('Hewn-Setup-0.9.0-beta.4.exe')] },
+    { tag_name: 'v0.9.0-beta.4', draft: false, assets: [asset('Hewn-0.9.0-beta.4-arm64.dmg'), asset('Hewn-Setup-0.9.0-beta.4.exe.blockmap')] },
     { tag_name: 'v0.9.0-beta.3', draft: false, assets: [asset('old.dmg'), asset('old.exe')] }
   ])
   assert.equal(els.mac[0].href, 'https://github.com/gitseff/hewn-releases/releases/download/v/Hewn-0.9.0-beta.4-arm64.dmg')
-  assert.equal(els.win[0].href, 'https://github.com/gitseff/hewn-releases/releases/download/v/Hewn-Setup-0.9.0-beta.4.exe')
+  assert.equal(els.win[0].href, 'https://github.com/gitseff/hewn-releases/releases/download/v/old.exe')
+  assert.equal(els.win[0].label.textContent, 'Download for Windows')
   assert.equal(els.ver[0].textContent, 'Free beta 0.9.0-beta.4.')
 })
 
-test('download buttons keep their links when no release has both installers, or GitHub answers oddly', async () => {
-  for (const answer of [[], [{ tag_name: 'v1', draft: false, assets: [asset('x.dmg')] }], { message: 'rate limited' }]) {
+test('no Windows installer: its button stays as the page has it; an odd answer changes nothing', async () => {
+  const mac = [{ tag_name: 'v1', draft: false, assets: [asset('x.dmg')] }]
+  for (const answer of [mac, [], { message: 'rate limited' }]) {
     const { els } = await runDownload(answer)
-    assert.equal(els.mac[0].href, 'old-mac')
     assert.equal(els.win[0].href, 'old-win')
-    assert.equal(els.ver[0].textContent, 'Free beta old.')
+    assert.equal(els.win[0].label.textContent, 'Windows: back soon')
+    if (answer !== mac) assert.equal(els.mac[0].href, 'old-mac')
   }
 })
 

@@ -5,7 +5,8 @@
 //  - anything a page loads from another site (the privacy policy promises no trackers and no font services):
 //    pages and stylesheets may load only this site's own files; scripts may talk only to GitHub's API (the
 //    download buttons). Plain links to other sites are fine.
-//  - a download button that doesn't go to a GitHub release's .dmg (Mac) or .exe (Windows)
+//  - a download button that doesn't go to a GitHub release's .dmg (Mac) or .exe (Windows); the Windows one may go to
+//    support.html#install while there is no Windows installer ("Windows: back soon")
 //
 //   node tools/check.mjs [dist folder]
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
@@ -64,6 +65,7 @@ for (const f of html) {
   for (const m of s.matchAll(/<a\b[^>]*data-dl="(\w+)"[^>]*>/gi)) {
     const href = (m[0].match(/href="([^"]+)"/) || [])[1] || ''
     const ext = { mac: '.dmg', win: '.exe' }[m[1]]
+    if (m[1] === 'win' && href === 'support.html#install') continue
     if (!ext || !href.startsWith('https://github.com/gitseff/hewn-releases/releases/download/') || !href.endsWith(ext)) bad(`${rel(f)}: download button ${m[1]} goes to ${href}`)
   }
 }
