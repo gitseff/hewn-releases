@@ -1,0 +1,44 @@
+# Keeps the download buttons' own links on the newest Mac and Windows installers. When a release is published (or
+# edited, e.g. the Mac half added later), tools/latest-links.mjs rewrites site/*.html; a change is committed to main and
+# the site is published again. download.js still picks the newest installer in the browser; these links are what a
+# visitor gets when it can't reach GitHub. This repo is public, so its runs cost no Actions minutes.
+name: Latest download links
+
+on:
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: latest-links
+  cancel-in-progress: false
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Point the buttons at the newest installers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/latest-links.mjs
+      - name: Commit and publish the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then echo "Links already up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Download links: newest installers"
+          git push origin HEAD:main
+          # A push made with this token starts no other workflow, so the site build is started by hand.
+          gh workflow run pages.yml --ref main
