@@ -3,25 +3,31 @@
 <head>
 <!--#include head-->
 <title>Hewn privacy policy</title>
-<meta name="description" content="What Hewn keeps on your device and what it sends, and to whom.">
+<meta name="description" content="What Hewn and tryhewn.app keep, what they send and to whom, and your choices.">
 <link rel="canonical" href="https://tryhewn.app/privacy.html">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="grid-bg" aria-hidden="true"></div>
 <!--#include nav page="privacy"-->
-<main id="main" class="doc"><div class="wrap">
+<main id="main" class="doc" tabindex="-1"><div class="wrap">
   <h1>Privacy policy</h1>
-  <p class="muted">Effective 2 December 2026. This covers Hewn for Mac and Windows and Hewn for iPhone.</p>
+  <p class="muted">Last updated: 13 December 2026. This covers this website (tryhewn.app), Hewn for Mac and Windows and
+  Hewn for iPhone.</p>
+
+  <h2>Who is responsible</h2>
+  <p>Hewn and this website are made by the Hewn developer ("we", "us"), who is responsible for this policy. To reach
+  us, see <a href="#contact">Contact</a>.</p>
 
   <h2>The short version</h2>
   <ul>
-    <li>Hewn has no servers and no accounts. We (the people who make Hewn) don't receive your projects, photos,
-    prompts or keys.</li>
+    <li>Hewn has no servers and no accounts. We don't receive your projects, photos, prompts or keys through
+    Hewn.</li>
     <li>Hewn has no analytics, no crash reporting and no ads. It doesn't track you.</li>
     <li>Your projects, photos and settings stay on your own computer or phone.</li>
     <li>Hewn connects to other services only to download its tools and updates, or when you use an AI feature
     with your own account. Those requests go straight from your device to that service.</li>
+    <li>We don't sell or share personal information.</li>
   </ul>
 
   <h2>What stays on your device</h2>
@@ -64,15 +70,13 @@
   similar libraries), download models from Hugging Face, and load fonts and code libraries from Google Fonts and
   jsDelivr when motion graphics render. A few connect to services such as HeyGen only if you sign in to them
   yourself. HyperFrames' own usage reporting is turned off.</p>
-  <p>If you turn on <strong>Let Claude download reference videos from links you paste</strong> (off by default),
-  Hewn downloads the videos at those links.</p>
 
   <h3>AI features with your own accounts</h3>
   <p>All of these are optional. Hewn works without them. When you use one, Hewn sends what that job needs (your
   request, and the text, pictures or video details of the project it works on) from your device to that provider,
-  under your own account with them. Their privacy policies apply to what they receive.</p>
-  <div class="table"><table>
-    <tr><th>Feature</th><th>Where it goes</th></tr>
+  under your own account with them. Their terms and privacy policies apply to what they receive.</p>
+  <div class="table" role="region" aria-label="AI features and where they send data" tabindex="0"><table>
+    <tr><th scope="col">Feature</th><th scope="col">Where it goes</th></tr>
     <tr><td>Claude (Claude Code)</td><td>Hewn runs your own Claude Code on your computer, signed in to your
     Anthropic account (or with your Claude API key). Claude Code sends your requests and the project content it
     works on to Anthropic.</td></tr>
@@ -94,25 +98,63 @@
   <p><strong>Send feedback</strong> opens a new email in your own email app, with your Hewn version and system
   version filled in. Nothing is sent unless you send that email.</p>
 
+  <h3>Linking your iPhone to your computer (optional)</h3>
+  <p>You can link Hewn on your iPhone to Hewn on your Mac or PC (<strong>Settings → Phone</strong> on the computer).
+  Nothing is shared until you click <strong>Link</strong> on the computer. Linked devices talk to each other directly
+  over your own Wi-Fi or local network, encrypted, and not through any server of ours. They send each other your
+  projects and footage and your requests to Claude. A request you make from your phone runs on your computer, under
+  your own Claude account.</p>
+
   <h2>Hewn for iPhone</h2>
   <ul>
-    <li>The iPhone app doesn't connect to the internet. It sends nothing to us or to anyone else.</li>
+    <li>The iPhone app doesn't connect to the internet, and it sends nothing to us. If you link it to your computer,
+    it sends your projects and footage to that computer over your own network (see above).</li>
     <li>Projects are kept in the app's own storage on your iPhone.</li>
     <li><strong>Photos:</strong> Hewn opens the videos and photos you pick, and saves finished videos to your
     photo library when you ask it to (add-only access).</li>
     <li><strong>Camera and microphone:</strong> used only when you record a clip or a voiceover in Hewn.</li>
   </ul>
 
+  <h2>This website</h2>
+  <ul>
+    <li>No cookies, no analytics, no ads and no trackers. Its pictures, video, font and scripts come from the site
+    itself.</li>
+    <li>The home page asks GitHub which release is newest, so the download buttons point at it. Your browser makes
+    that request to <code>api.github.com</code>.</li>
+    <li>The site is hosted on GitHub Pages. GitHub receives the usual details of a web request, such as your IP
+    address and browser, and handles them under
+    <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's
+    privacy statement</a>.</li>
+  </ul>
+
+  <h2>If you contact us</h2>
+  <p>If you open an issue on GitHub or send us an email, we get what you write, and your GitHub username or email
+  address. We use it only to answer you and to fix problems. GitHub issues are public, so don't put private
+  information or keys in them.</p>
+
+  <h2>Your choices and rights</h2>
+  <ul>
+    <li>What Hewn keeps is on your own devices, so you can see, change and delete it yourself: delete projects and
+    pictures, remove a saved key in Settings, or uninstall Hewn and delete the folders listed above.</li>
+    <li>For what an AI provider or other service received, ask that provider.</li>
+    <li>You can ask us to show, correct or delete what you sent us (an email or an issue). You can also edit your own
+    GitHub comments.</li>
+    <li>We don't sell or share personal information, as those words are used in California's privacy law.</li>
+  </ul>
+
   <h2>Children</h2>
-  <p>Hewn is not directed at children under 13, and we don't knowingly collect anyone's personal information.</p>
+  <p>Hewn and this website are not directed at children under 13, and we don't knowingly collect personal information
+  from them. If you think a child under 13 has sent us something, tell us and we'll delete it.</p>
 
   <h2>Changes</h2>
-  <p>If a new version of Hewn sends anything new, we'll update this policy before that version is released, and
-  change the date at the top.</p>
+  <p>If a new version of Hewn or of this website collects or sends anything new, we'll update this policy before it
+  is released, and change the date at the top.</p>
 
-  <h2>Contact</h2>
-  <p>Questions about privacy: see the <a href="support.html">support page</a>.</p>
+  <h2 id="contact">Contact</h2>
+  <p>For questions or requests about privacy,
+  <a href="https://github.com/gitseff/hewn-releases/issues/new/choose">open an issue on GitHub</a>. Issues are public,
+  so say only what you're happy for others to see. There's more on the <a href="support.html">support page</a>.</p>
 </div></main>
-<!--#include footer-->
+<!--#include footer page="privacy"-->
 </body>
 </html>

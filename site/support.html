@@ -10,7 +10,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="grid-bg" aria-hidden="true"></div>
 <!--#include nav page="support"-->
-<main id="main" class="doc"><div class="wrap">
+<main id="main" class="doc" tabindex="-1"><div class="wrap">
   <h1>Support</h1>
   <p class="lead">Hewn is in beta, so things may break. Here's how to get it running and how to tell us when
   something goes wrong.</p>
@@ -61,15 +61,16 @@
   takes a minute or two.</p>
 
   <h2 id="claude">Connecting Claude</h2>
-  <p>Hewn's Claude panel works with <strong>your own Claude Code</strong> (with a Claude subscription or an API
-  key). Nothing goes through Hewn's own servers; there aren't any. Everything else in Hewn works without it.</p>
+  <p>Hewn's Claude panel works with <strong>your own Claude Code</strong>, signed in to your own Claude account (with
+  a subscription) or your own API key, and used under Anthropic's terms. Nothing goes through Hewn's own servers;
+  there aren't any. Everything else in Hewn works without it.</p>
   <ol>
     <li>Install Claude Code from
     <a href="https://docs.claude.com/en/docs/claude-code/setup">Anthropic's setup page</a> and sign in.</li>
     <li>Open the Claude panel in Hewn and follow the <strong>Connect</strong> steps.</li>
   </ol>
   <p>Other connections (ChatGPT, Gemini, Higgsfield) are in <strong>Settings → Connections</strong>, each with a
-  <strong>Test</strong> button. They use your own accounts with those services.</p>
+  <strong>Test</strong> button. They use your own accounts with those services, under their terms.</p>
 
   <h2 id="studio">Studio</h2>
   <p>Studio is optional. It gives Claude real editing tools in Hewn: motion graphics, sound and transcription. It is
@@ -79,8 +80,9 @@
 
   <h2>Privacy</h2>
   <p>Hewn has no servers, accounts, analytics or ads. Read the <a href="privacy.html">privacy policy</a> for what
-  it sends and where.</p>
+  it sends and where, the <a href="terms.html">terms of use</a>, and the
+  <a href="accessibility.html">accessibility statement</a>.</p>
 </div></main>
-<!--#include footer-->
+<!--#include footer page="support"-->
 </body>
 </html>
