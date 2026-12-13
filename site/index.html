@@ -22,6 +22,9 @@
 <div class="grid-glow" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"></div>
 
+<!--#include nav page="home"-->
+
+<main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-media" aria-hidden="true">
     <div class="drift">
@@ -32,7 +35,10 @@
       </video>
     </div>
   </div>
-<!--#include nav page="home"-->
+  <button class="ambient-btn" type="button" data-ambient aria-label="Pause background video" hidden>
+    <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C8.9 4 8 4.4 8 5.2Z"/></svg>
+  </button>
   <div class="wrap">
     <div class="hero-copy rise" id="download">
       <h1 id="hero-title"><span>Edit videos with</span> <span>Claude beside you.</span></h1>
@@ -56,16 +62,16 @@
   </div>
 </section>
 
-<main id="main">
   <section class="story" id="watch" aria-labelledby="watch-title">
     <div class="wrap story-head">
-      <span class="kicker"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 4.6 2.9 7.4 8 8-5.1.6-7.6 3.4-8 8-.4-4.6-2.9-7.4-8-8 5.1-.6 7.6-3.4 8-8Z"/></svg>Watch live</span>
+      <span class="kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5Z"/></svg>Watch live</span>
       <h2 class="h2" id="watch-title">Watch Claude edit.</h2>
     </div>
     <div class="player" data-player>
+      <p class="sr-only" id="watch-text">A silent screen recording of Hewn. A request is typed to Claude. Claude's cursor adds a title and music, turns the river down, adds a chapter card, a dissolve and captions, trims the last shot and adds a slow zoom. Then the edit is compared Before and After, ready to accept or reject.</p>
       <div class="player-screen">
         <video muted playsinline controls preload="metadata" poster="assets/media/watch-live-poster.webp?v={{hash:assets/media/watch-live-poster.webp}}" width="1920" height="1106"
-          aria-label="A recording of Hewn: a request is typed to Claude. Claude's cursor adds a title and music, turns the river down, adds a chapter card, a dissolve and captions, trims the last shot and adds a slow zoom. Then the edit is compared Before and After, ready to accept.">
+          aria-label="Recording of Hewn" aria-describedby="watch-text">
           <source src="assets/media/watch-live-1920.mp4?v={{hash:assets/media/watch-live-1920.mp4}}" type="video/mp4" media="(min-width: 1100px)">
           <source src="assets/media/watch-live-1280.mp4?v={{hash:assets/media/watch-live-1280.mp4}}" type="video/mp4">
         </video>
@@ -79,7 +85,7 @@
         <input type="range" min="0" max="37" step="1" value="0" aria-label="Position in the video">
       </div>
       <div class="player-foot">
-        <div class="player-controls" hidden>
+        <div class="player-controls" role="group" aria-label="Video controls" hidden>
           <button class="player-btn" type="button" data-toggle aria-label="Play">
             <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C8.9 4 8 4.4 8 5.2Z"/></svg>
             <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
@@ -172,7 +178,7 @@
       <div class="wrap">
         <div class="copy reveal">
           <h2 class="h2" id="f-generate">Make pictures with your own ChatGPT or Gemini.</h2>
-          <p class="line">Generate, expand or vary a picture with the account you already have. It lands as a new layer, so your picture stays as it is.</p>
+          <p class="line">Generate, expand or vary a picture with your own account, under that provider's terms. It lands as a new layer, so your picture stays as it is.</p>
         </div>
         <div class="stage">
           <div class="bg" aria-hidden="true"><img src="assets/media/stage-sunset.webp" alt="" loading="lazy" width="1600" height="900"></div>
@@ -193,8 +199,9 @@
 
   <section aria-label="More">
     <div class="wrap">
+      <h2 class="sr-only">More about Hewn</h2>
       <div class="cards">
-        <div class="card reveal"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.4 4.6 2.9 7.4 8 8-5.1.6-7.6 3.4-8 8-.4-4.6-2.9-7.4-8-8 5.1-.6 7.6-3.4 8-8Z"/></svg><h3>Your own Claude</h3><p>Hewn runs your Claude Code on your computer, with your plan or API key.</p></div>
+        <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><h3>Your own Claude</h3><p>Hewn runs your own Claude Code on your computer, with your Claude plan or API key, under Anthropic's terms.</p></div>
         <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3Z"/></svg><h3>You decide</h3><p>Every change Claude makes waits for you. Keep it, or don't.</p></div>
         <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><h3>Updates itself</h3><p>New betas download in the background and install when you're ready.</p></div>
         <div class="card reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><h3>iPhone soon</h3><p>Hewn for iPhone is coming to TestFlight.</p></div>
@@ -207,11 +214,11 @@
       <h2 class="h2 reveal" id="faq-title">Questions</h2>
       <details>
         <summary>Is Hewn free?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>Yes. Hewn is a free beta, with no account and no watermark.</p>
+        <p>Yes. Hewn is a free beta, with no Hewn account and no watermark. Claude, ChatGPT and Gemini have their own plans and prices.</p>
       </details>
       <details>
         <summary>What do I need for the Claude features?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-        <p>Claude Code on your computer, signed in with your Claude plan or an API key. Everything else in Hewn works without it. <a href="support.html#claude">How to connect Claude</a>.</p>
+        <p>Claude Code on your computer, signed in to your own Claude account (with your plan) or your own API key, under Anthropic's terms. Everything else in Hewn works without it. <a href="support.html#claude">How to connect Claude</a>.</p>
       </details>
       <details>
         <summary>Which computers does it run on?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -247,7 +254,7 @@
     </div>
   </section>
 </main>
-<!--#include footer-->
+<!--#include footer page="home"-->
 <script src="assets/js/download.js?v={{hash:assets/js/download.js}}"></script>
 <script src="assets/js/player.js?v={{hash:assets/js/player.js}}" defer></script>
 <script src="assets/js/motion.js?v={{hash:assets/js/motion.js}}" defer></script>
