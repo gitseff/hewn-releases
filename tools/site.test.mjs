@@ -179,3 +179,64 @@ test('check: fails when a download button goes anywhere but a GitHub release ins
   assert.match(site({ 'index.html': '<a data-dl="mac" href="https://example.com/H.dmg">m</a>' }).out, /download button mac/)
   assert.match(site({ 'index.html': '<a data-dl="win" href="https://github.com/gitseff/hewn-releases/releases/download/v1/H.dmg">w</a>' }).out, /download button win/)
 })
+
+// ── Every page ──
+test('every page links the legal pages, carries the non-affiliation notice, and has a skip link target', () => {
+  const site = join(HERE, '..', 'site')
+  const partial = (n) => readFileSync(join(site, '_partials', `${n}.html`), 'utf8')
+  for (const page of ['index', 'support', 'terms', 'privacy', 'accessibility', 'licences']) {
+    const html = render(readFileSync(join(site, `${page}.html`), 'utf8'), partial)
+    const footer = html.slice(html.indexOf('<footer>'))
+    for (const href of ['terms.html', 'privacy.html', 'accessibility.html', 'licences.html']) assert.ok(footer.includes(`href="${href}"`), `${page}: footer link ${href}`)
+    assert.match(footer.replace(/\s+/g, ' '), /Hewn is an independent project and is not affiliated with, endorsed by or sponsored by any of them\./, page)
+    assert.match(html, /<html lang="en">/, page)
+    assert.match(html, /<a class="skip" href="#main">/, page)
+    assert.match(html, /<main id="main"[^>]* tabindex="-1"/, page)
+  }
+})
+
+// ── The looping picture behind the headline ──
+function runMotion({ reduce }) {
+  const listeners = () => {
+    const on = {}
+    return { on, addEventListener: (n, f) => (on[n] = f) }
+  }
+  const video = { ...listeners(), paused: true, classList: { add() {} } }
+  video.play = () => { video.paused = false; video.on.playing?.() }
+  video.pause = () => { video.paused = true; video.on.pause?.() }
+  const button = { ...listeners(), hidden: true, dataset: {}, attrs: {}, setAttribute(n, v) { this.attrs[n] = v } }
+  const document = {
+    querySelector: (s) => ({ '[data-autoplay]': video, '[data-ambient]': button })[s] ?? null,
+    querySelectorAll: () => [],
+    documentElement: { scrollHeight: 0 }
+  }
+  vm.runInNewContext(readFileSync(join(HERE, '..', 'site', 'assets', 'js', 'motion.js'), 'utf8'), {
+    document,
+    navigator: {},
+    matchMedia: (q) => ({ matches: reduce && q.includes('reduce') }),
+    IntersectionObserver: class { observe() {} },
+    addEventListener() {},
+    scrollY: 0,
+    innerHeight: 800
+  })
+  return { video, button }
+}
+
+test('background video: its button shows once it plays, then stops and restarts it', () => {
+  const { video, button } = runMotion({ reduce: false })
+  assert.equal(video.paused, false)
+  assert.equal(button.hidden, false)
+  assert.equal(button.attrs['aria-label'], 'Pause background video')
+  button.on.click()
+  assert.equal(video.paused, true)
+  assert.equal(button.attrs['aria-label'], 'Play background video')
+  button.on.click()
+  assert.equal(video.paused, false)
+  assert.equal(button.attrs['aria-label'], 'Pause background video')
+})
+
+test('background video: with reduced motion it never plays and there is no button', () => {
+  const { video, button } = runMotion({ reduce: true })
+  assert.equal(video.paused, true)
+  assert.equal(button.hidden, true)
+})
