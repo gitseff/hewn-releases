@@ -55,7 +55,9 @@ body {
 img, video { display: block; max-width: 100%; }
 a { color: var(--accent-text); }
 ::selection { background: rgba(10, 132, 255, 0.4); }
-:focus-visible { outline: 3px solid rgba(10, 132, 255, 0.75); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; border-radius: 6px; }
+/* The skip link's target takes focus so that Tab carries on from there; it needs no ring of its own. */
+main:focus { outline: none; }
 h1, h2, h3 { margin: 0; font-weight: 600; }
 p { margin: 0; }
 
@@ -137,7 +139,8 @@ p { margin: 0; }
 @media (min-width: 760px) { .nav nav a:not(.btn) { display: flex; } .nav nav .btn { margin-left: 8px; } }
 
 /* ───────── Hero ───────── */
-.hero { position: relative; isolation: isolate; overflow: hidden; }
+/* The hero's picture runs up behind the 64px nav, which sits above <main>. */
+.hero { position: relative; isolation: isolate; overflow: hidden; margin-top: -64px; padding-top: 64px; }
 .hero-media { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .hero-media .drift { position: absolute; inset: 0; will-change: transform; }
 .hero-media img, .hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -153,7 +156,15 @@ p { margin: 0; }
     linear-gradient(to top, #000 12%, transparent 58%),
     rgba(0, 0, 0, 0.5);
 }
-.hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 56px; will-change: transform, opacity; }
+/* Stops the looping picture behind the headline (motion.js shows the button once the video plays). */
+.ambient-btn {
+  position: absolute; top: 68px; right: var(--gutter); z-index: 1; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; color: var(--text); background: rgba(0, 0, 0, 0.6); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.ambient-btn svg { width: 18px; height: 18px; }
+.ambient-btn[hidden], .ambient-btn .i-play, .ambient-btn[data-state='paused'] .i-pause { display: none; }
+.ambient-btn[data-state='paused'] .i-play { display: block; }
+.hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 56px; will-change: transform; }
 @media (min-width: 640px) { .hero-copy { padding-top: 88px; } }
 .hero h1 {
   font-size: clamp(42px, 8.4vw, 80px); line-height: 1.03; letter-spacing: -0.035em; max-width: 14ch;
@@ -286,7 +297,8 @@ p { margin: 0; }
 @media (min-width: 900px) { .scrub { padding: 150px 0; } }
 .scrub p { margin: 0 auto; max-width: 900px; text-align: center; font-size: clamp(30px, 5.4vw, 56px); line-height: 1.12; font-weight: 600; letter-spacing: -0.03em; }
 .scrub .w { transition: opacity 120ms linear; }
-.js-motion .scrub .w { opacity: var(--o, 0.16); }
+/* The dimmest a word gets still reads (about 4.5:1 on black). */
+.js-motion .scrub .w { opacity: var(--o, 0.46); }
 
 /* ───────── FAQ ───────── */
 .faq { padding: 56px 0; }
@@ -322,11 +334,12 @@ footer { border-top: 1px solid var(--hairline); }
 footer .wrap { display: flex; flex-direction: column; gap: 20px; padding-top: 36px; padding-bottom: 44px; }
 @media (min-width: 760px) { footer .wrap { flex-direction: row; align-items: center; justify-content: space-between; } }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; }
-footer nav a { color: var(--text-2); text-decoration: none; }
+footer nav a { display: inline-block; min-height: 24px; color: var(--text-2); text-decoration: none; }
 footer nav a:hover { color: var(--text); }
-footer .brand { font-size: 15px; }
+footer .brand { font-size: 15px; min-height: 24px; }
 footer .brand img { width: 20px; height: 20px; }
-.credit { color: var(--text-2); font-size: 13px; padding-bottom: 32px; }
+footer .credit { flex-direction: column; align-items: flex-start; gap: 8px; color: var(--text-2); font-size: 13px; padding-top: 0; padding-bottom: 32px; }
+.credit p { max-width: 78ch; }
 .credit a { color: inherit; }
 
 /* ───────── Document pages (privacy, support) ───────── */
@@ -356,7 +369,8 @@ footer .brand img { width: 20px; height: 20px; }
 
 @media (prefers-reduced-motion: reduce) {
   .rise { animation: none; }
-  .hero-media video { display: none; }
+  .hero-media video, .ambient-btn { display: none; }
+  summary svg { transition: none; }
   * { scroll-behavior: auto !important; }
 }
 

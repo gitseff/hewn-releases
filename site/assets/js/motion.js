@@ -9,10 +9,21 @@
 
   if (reduce) return
 
-  // ── The hero's ambient loop: fades in once it can play. ──
+  // ── The hero's ambient loop: fades in once it can play, with a button to stop it. ──
   var hero = $('[data-autoplay]')
   if (hero && !(navigator.connection && navigator.connection.saveData)) {
     hero.preload = 'auto'
+    var pause = $('[data-ambient]')
+    var label = function () {
+      pause.setAttribute('aria-label', hero.paused ? 'Play background video' : 'Pause background video')
+      pause.dataset.state = hero.paused ? 'paused' : 'playing'
+    }
+    hero.addEventListener('playing', function () { pause.hidden = false; label() })
+    hero.addEventListener('pause', label)
+    pause.addEventListener('click', function () {
+      if (hero.paused) hero.play()
+      else hero.pause()
+    })
     hero.addEventListener('canplay', function () { hero.classList.add('ready') }, { once: true })
     var hp = hero.play()
     if (hp && hp.catch) hp.catch(function () {})
@@ -57,7 +68,6 @@
     if (drift && y < vh * 1.5) drift.style.transform = 'translate3d(0,' + (Math.min(y, 900) * 0.18).toFixed(1) + 'px,0) scale(' + (1 + Math.min(y, 900) / 15000).toFixed(4) + ')'
     if (copy && y < vh * 1.5) {
       copy.style.transform = 'translate3d(0,' + (-Math.min(y, 520) * 0.135).toFixed(1) + 'px,0)'
-      copy.style.opacity = String(1 - Math.min(y, 460) / 460 * 0.85)
     }
     var max = document.documentElement.scrollHeight - vh
     if (bar) bar.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0)
@@ -73,7 +83,7 @@
       var prog = clamp((a - sr.top) / (a - b + sr.height), 0, 1)
       words.forEach(function (w, i) {
         var from = i / words.length, to = (i + 1) / words.length
-        w.style.setProperty('--o', (0.16 + 0.84 * clamp((prog - from) / (to - from), 0, 1)).toFixed(3))
+        w.style.setProperty('--o', (0.46 + 0.54 * clamp((prog - from) / (to - from), 0, 1)).toFixed(3))
       })
     }
     if (closing && marquees.length) {

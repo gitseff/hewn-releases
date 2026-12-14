@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--#include head-->
+<title>Hewn accessibility statement</title>
+<meta name="description" content="How tryhewn.app is built to be accessible, its known limits, and how to report a problem.">
+<link rel="canonical" href="https://tryhewn.app/accessibility.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-bg" aria-hidden="true"></div>
+<!--#include nav page="accessibility"-->
+<main id="main" class="doc" tabindex="-1"><div class="wrap">
+  <h1>Accessibility</h1>
+  <p class="muted">Last updated: 13 December 2026</p>
+  <p>We want everyone to be able to use this website. Our target is the Web Content Accessibility Guidelines (WCAG)
+  2.2, level AA. This statement is about tryhewn.app. It doesn't cover the Hewn app, its installers or GitHub's
+  pages.</p>
+
+  <h2>What we've done</h2>
+  <ul>
+    <li>Every link, button, question and video control works with a keyboard, and shows a clear outline when it has
+    focus. A "Skip to content" link jumps past the top bar.</li>
+    <li>Pages use headings, landmarks and labels that screen readers can follow.</li>
+    <li>Text and controls are chosen for readable contrast on the dark background.</li>
+    <li>Pages reflow on narrow screens (down to 320 pixels wide) and when zoomed.</li>
+    <li>The moving picture behind the headline has a pause button. The "Watch Claude edit" video has play, pause and
+    seek controls.</li>
+    <li>If your device asks for reduced motion, nothing plays by itself and the scrolling effects are turned off.</li>
+    <li>Pictures of the app have text descriptions, and the video has a written description.</li>
+  </ul>
+
+  <h2>How we checked</h2>
+  <p>On 13 December 2026 we ran automated checks (axe-core) on every page at desktop and phone widths, and checked
+  keyboard use, zoom, narrow screens and reduced motion in a Chromium browser. We have not yet tested with screen
+  readers or had people with disabilities test the site.</p>
+
+  <h2>Known limits</h2>
+  <ul>
+    <li>The pictures and video are captures of the real app, so the text inside them can be small. The descriptions
+    give the main content, not every word on screen.</li>
+    <li>The video has no sound. A written description and on-screen captions say what happens, but there is no audio
+    description.</li>
+    <li>Downloads and bug reports are on GitHub, whose pages we don't control.</li>
+  </ul>
+
+  <h2>Report a problem</h2>
+  <p>If something is hard or impossible for you to use,
+  <a href="https://github.com/gitseff/hewn-releases/issues/new/choose">open an issue on GitHub</a> (you need a free
+  account, and issues are public). Say which page, what you tried, and the browser and assistive technology you use.
+  We'll read it and try to fix it, or find you another way to get what you need.</p>
+</div></main>
+<!--#include footer page="accessibility"-->
+</body>
+</html>
