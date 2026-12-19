@@ -12,7 +12,7 @@
 <!--#include nav page="privacy"-->
 <main id="main" class="doc" tabindex="-1"><div class="wrap">
   <h1>Privacy policy</h1>
-  <p class="muted">Last updated: 13 December 2026. This covers this website (tryhewn.app), Hewn for Mac and Windows and
+  <p class="muted">Last updated: [DAY OF PUBLISHING] December 2026. This covers this website (tryhewn.app), Hewn for Mac and Windows and
   Hewn for iPhone.</p>
 
   <h2>Who is responsible</h2>
@@ -24,9 +24,10 @@
     <li>Hewn has no servers and no accounts. We don't receive your projects, photos, prompts or keys through
     Hewn.</li>
     <li>Hewn has no analytics, no crash reporting and no ads. It doesn't track you.</li>
-    <li>Your projects, photos and settings stay on your own computer or phone.</li>
-    <li>Hewn connects to other services only to download its tools and updates, to download from a link you give it,
-    or when you use an AI feature with your own account. Those requests go straight from your device to that service.</li>
+    <li>Your projects, photos and settings are kept on your own computer or phone. Parts of a project leave it only when
+    you use an AI feature or one of the other features described below.</li>
+    <li>Hewn connects to other services only to download its tools and updates, to look up or download from a link you
+    give it, when Studio's tools fetch sounds, fonts or similar, or when you use an AI feature with your own account. Those requests go straight from your device to that service.</li>
     <li>We don't sell or share personal information.</li>
   </ul>
 
@@ -40,6 +41,11 @@
     <li><strong>API keys</strong> you enter (a Claude API key or a Gemini API key) are encrypted with your
     system's own protection (the Mac keychain, or Windows' protection for your user account) and stored in Hewn's
     folder. Hewn uses a key only for the service it belongs to.</li>
+    <li><strong>Export records:</strong> when you export a video, Hewn keeps a record of that export in its own folder
+    (<code>intelligence</code>): details of the timeline, the caption text, and the names and places of the files used.
+    It is there for features that learn from your own exports. Hewn doesn't send it anywhere. To remove the records in
+    0.9.0-beta.13 and earlier, close Hewn and delete that folder. From the next version you can turn them off and
+    delete them in Settings.</li>
     <li><strong>Background removal</strong> (Cut out) and <strong>captions</strong> (Whisper) run on your own
     computer.</li>
   </ul>
@@ -57,8 +63,8 @@
   <code>ffmpeg.martin-riedl.de</code>.</p>
 
   <h3>Studio (optional)</h3>
-  <p>Studio adds editing tools for Claude (motion graphics, sound, transcription). When Hewn starts and Studio isn't
-  set up yet, it sets itself up in the background (a large download). You can stop it with <strong>Pause</strong> on its setup card. Depending on your computer, it downloads fixed versions of Python,
+  <p>Studio adds editing tools for Claude (motion graphics, sound, transcription). It is a large download. In
+  0.9.0-beta.13 and earlier it starts by itself when Hewn opens; from the next version, Hewn asks first. You can stop it with <strong>Pause</strong> on its setup card. Depending on your computer, it downloads fixed versions of Python,
   Node, FFmpeg, Whisper and other open-source parts, and Whisper's speech models, from these places:
   <code>github.com</code>,
   <code>raw.githubusercontent.com</code>, <code>nodejs.org</code>, <code>api.nuget.org</code>,
@@ -67,9 +73,14 @@
   <code>openaipublic.azureedge.net</code>.</p>
   <p>Studio's tools are open-source programs that Claude runs on your computer. Some of them use the internet
   while they work. For example, they send search words to Openverse and download sounds (from Freesound and
-  similar libraries), download models from Hugging Face, and load fonts and code libraries from Google Fonts and
-  jsDelivr when motion graphics render. A few connect to services such as HeyGen only if you sign in to them
+  similar libraries), download models from Hugging Face, load fonts and code libraries from Google Fonts and
+  jsDelivr when motion graphics render, and load map pictures from Esri (ArcGIS Online) or CARTO for map graphics.
+  Claude can also search the web and open web pages while it works on a Studio job. Studio lets Claude run programs on
+  your computer with the access your own user account has. A few connect to services such as HeyGen only if you sign in to them
   yourself. HyperFrames' own usage reporting is turned off.</p>
+  <p>If you paste a link for Hewn to learn a style from, Hewn asks that site for the details of the video (such as its
+  title, length and views). For YouTube it may also load the preview picture from <code>i.ytimg.com</code>. The site
+  sees this like any web request.</p>
   <p>If you turn on <strong>Let Claude download reference videos from links you paste</strong> (off by default),
   Hewn downloads the videos at those links.</p>
 
@@ -85,6 +96,9 @@
     <tr><td>Higgsfield</td><td>Through the Higgsfield connector in your own Claude account, under your Higgsfield
     account. Claude sends your prompt to Higgsfield. Hewn uploads one of your pictures to Higgsfield only after you
     allow sending pictures, and downloads the pictures Higgsfield makes.</td></tr>
+    <tr><td>Your other connectors</td><td>If you switch on another connector you set up in Claude for a photo job, Claude
+    sends that service what the job needs, under your own account there. Connectors are off until you switch them
+    on.</td></tr>
     <tr><td>Gemini</td><td>With your own Gemini API key, Hewn sends your prompt and the pictures you chose to
     Google (<code>generativelanguage.googleapis.com</code>). When you press <strong>Test</strong> in Settings, Hewn sends only the key
     there, to check that it works.</td></tr>
@@ -105,7 +119,7 @@
   Nothing is shared until you click <strong>Link</strong> on the computer. Linked devices talk to each other directly
   over your own Wi-Fi or local network, encrypted, and not through any server of ours. They send each other your
   projects and footage and your requests to Claude. A request you make from your phone runs on your computer, under
-  your own Claude account.</p>
+  your own account with the AI service it uses.</p>
 
   <h2>Hewn for iPhone</h2>
   <ul>
