@@ -63,7 +63,7 @@
   <code>ffmpeg.martin-riedl.de</code>.</p>
 
   <h3>Studio (optional)</h3>
-  <p>Studio adds editing tools for Claude (motion graphics, sound, transcription). It is a large download. In
+  <p>Studio adds editing tools for Claude and Codex (motion graphics, sound, transcription). It is a large download. In
   0.9.0-beta.13 and earlier it starts by itself when Hewn opens; from the next version, Hewn asks first. You can stop it with <strong>Pause</strong> on its setup card. Depending on your computer, it downloads fixed versions of Python,
   Node, FFmpeg, Whisper and other open-source parts, and Whisper's speech models, from these places:
   <code>github.com</code>,
@@ -71,11 +71,11 @@
   <code>www.osxexperts.net</code>, <code>ffmpeg.martin-riedl.de</code>, <code>pypi.org</code>,
   <code>files.pythonhosted.org</code>, <code>download.pytorch.org</code>, <code>registry.npmjs.org</code> and
   <code>openaipublic.azureedge.net</code>.</p>
-  <p>Studio's tools are open-source programs that Claude runs on your computer. Some of them use the internet
+  <p>Studio's tools are open-source programs that Claude or Codex runs on your computer. Some of them use the internet
   while they work. For example, they send search words to Openverse and download sounds (from Freesound and
   similar libraries), download models from Hugging Face, load fonts and code libraries from Google Fonts and
   jsDelivr when motion graphics render, and load map pictures from Esri (ArcGIS Online) or CARTO for map graphics.
-  Claude can also search the web and open web pages while it works on a Studio job. Studio lets Claude run programs on
+  Claude or Codex can also search the web while it works. Studio lets it run programs on
   your computer with the access your own user account has. A few connect to services such as HeyGen only if you sign in to them
   yourself. HyperFrames' own usage reporting is turned off.</p>
   <h3>3D graphics and Remake (optional)</h3>
@@ -105,19 +105,28 @@
     <tr><td>Higgsfield</td><td>Through the Higgsfield connector in your own Claude account, under your Higgsfield
     account. Claude sends your prompt to Higgsfield. Hewn uploads one of your pictures to Higgsfield only after you
     allow sending pictures, and downloads the pictures Higgsfield makes.</td></tr>
-    <tr><td>Your other connectors</td><td>If you switch on another connector you set up in Claude for a photo job, Claude
-    sends that service what the job needs, under your own account there. Connectors are off until you switch them
-    on.</td></tr>
+    <tr><td>Your other connectors</td><td>If you use another connector you set up in Claude or Codex, that assistant
+    sends that service what the job needs, under your own account there. You choose which assistant may use
+    which connector in Settings.</td></tr>
     <tr><td>Gemini</td><td>With your own Gemini API key, Hewn sends your prompt and the pictures you chose to
     Google (<code>generativelanguage.googleapis.com</code>). When you press <strong>Test</strong> in Settings, Hewn sends only the key
     there, to check that it works.</td></tr>
-    <tr><td>ChatGPT (Codex)</td><td>If you connect ChatGPT, Hewn installs OpenAI's Codex from
-    <code>registry.npmjs.org</code>. You sign in with Codex's own sign-in in your browser; Hewn never reads Codex's
-    login. Codex then sends your prompt and pictures to OpenAI under your account.</td></tr>
+    <tr><td>Codex, with your ChatGPT account</td><td>If you connect it, Hewn uses the Codex on your computer, or installs
+    OpenAI's Codex from <code>registry.npmjs.org</code>. You sign in with Codex's own sign-in in your browser; Hewn never reads Codex's
+    login. Codex then sends what the job needs to OpenAI under your account: for a picture,
+    your prompt and pictures; for an editing or Studio job, your request and the project content it works on, such as
+    the transcript, still frames and files it opens. To run a job, Hewn looks in Codex's folder for the pictures it made,
+    the names of your skills and your hook commands, and nothing else there.</td></tr>
     <tr><td>ChatGPT (by hand)</td><td>Hewn puts your prompt on the clipboard, puts the pictures in a folder and opens
     ChatGPT. Nothing is sent until you send it yourself. Hewn then watches your Downloads folder for the new picture
     you save, to bring it in.</td></tr>
   </table></div>
+
+  <h3>Speaking instead of typing (optional)</h3>
+  <p>The first time you press the microphone, Hewn asks before it downloads a speech model from
+  <code>huggingface.co</code>. Your speech is turned into text on your own computer. The sound isn't saved or sent
+  anywhere; the text is sent to the AI service only when you send your message. You can remove the model in
+  <strong>Settings → Storage</strong>.</p>
 
   <h3>Feedback</h3>
   <p><strong>Send feedback</strong> opens a new email in your own email app, with your Hewn version and system
